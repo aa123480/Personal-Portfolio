@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aarav Dhamija</title>
-    <meta name="description" content="Aarav Dhamija, Grade 11 student from Oakville, Ontario. I build websites, games and small AI tools, like Wayfound, a step-free map of U of T.">
+    <meta name="description" content="Aarav Dhamija. Grade 11 in Oakville, Ontario. I build things I actually want to use, like Wayfound, a step-free campus router for U of T.">
     <meta name="theme-color" content="#08090b">
     <meta property="og:title" content="Aarav Dhamija">
-    <meta property="og:description" content="Grade 11 student from Oakville, Ontario. Websites, games, small AI tools and hackathon projects.">
+    <meta property="og:description" content="Grade 11 in Oakville, Ontario. I build things I actually want to use, like Wayfound, a step-free campus router for U of T.">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230a1a33'/%3E%3Cpath d='M6 50 L24 22 L33 34 L41 24 L58 50 Z' fill='%2372C7FF'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500&display=swap" rel="stylesheet">
     <script>document.documentElement.classList.add('js');</script>
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -28,7 +28,6 @@
             --gutter: clamp(20px, 4vw, 64px);
             --nav_h: 72px;
             --ease: cubic-bezier(.22, .61, .36, 1);
-            --serif: 'Instrument Serif', Georgia, serif;
         }
 
         html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -73,17 +72,7 @@
             letter-spacing: .02em;
         }
 
-        /* the italic serif is for the words I want to lean on */
-        em {
-            font-family: var(--serif);
-            font-style: italic;
-            font-weight: 400;
-            text-transform: none;
-            letter-spacing: 0;
-            color: var(--light_blue);
-        }
-
-        .display em { font-size: 1.12em; }
+        .hl { color: var(--light_blue); }
 
         .eyebrow {
             font-size: .72rem;
@@ -500,7 +489,7 @@
         }
 
         .wf-step.is-on { opacity: 1; }
-        .wf-step__num { font-family: var(--serif); font-style: italic; font-size: 1.5rem; color: var(--light_blue); margin-bottom: .6rem; }
+        .wf-step__num { font-size: .72rem; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: var(--light_blue); margin-bottom: .9rem; }
         .wf-step p { margin-top: .9rem; max-width: 46ch; color: var(--ink_dim); font-size: 1rem; }
 
         /* Other projects */
@@ -561,7 +550,7 @@
         }
 
         .panel__art span { font-size: clamp(4.5rem, 12vw, 10rem); font-weight: 200; letter-spacing: .04em; line-height: 1; }
-        .panel__art small { font-family: var(--serif); font-style: italic; font-size: clamp(1.4rem, 2.4vw, 2rem); color: var(--light_blue); }
+        .panel__art small { margin-top: .6rem; font-size: .8rem; font-weight: 500; letter-spacing: .5em; padding-left: .5em; text-transform: uppercase; color: var(--light_blue); }
 
         /* Experience */
         .detail { display: grid; grid-template-columns: 1fr; gap: clamp(32px, 5vw, 80px); }
@@ -725,7 +714,7 @@
         <div class="qr-sheet__card">
             <img src="assets/linkedin-qr.svg" width="232" height="232" alt="QR code that opens Aarav Dhamija's LinkedIn profile">
             <p class="qr-sheet__name">Aarav Dhamija</p>
-            <p class="qr-sheet__hint">Scan to connect on LinkedIn</p>
+            <p class="qr-sheet__hint">Scan for my LinkedIn</p>
         </div>
         <p class="qr-sheet__tip">Tap anywhere to close</p>
     </div>
@@ -753,9 +742,9 @@
 
                 <div class="chapter" data-from="-1" data-to="0.3">
                     <div class="hero__inner">
-                        <p class="eyebrow rise" style="--d:0">Hi, I'm</p>
-                        <h1 class="display hero__title rise" style="--d:1">Aarav<br><em>Dhamija</em></h1>
-                        <p class="hero__copy rise" style="--d:2">I'm in Grade 11 in Oakville, Ontario. I build websites, games and small AI tools, and this year I started taking them to hackathons.</p>
+                        <p class="eyebrow rise" style="--d:0">Grade 11 · Oakville, Ontario</p>
+                        <h1 class="display hero__title rise" style="--d:1">Aarav<br><span class="hl">Dhamija</span></h1>
+                        <p class="hero__copy rise" style="--d:2">I build things I actually want to use.</p>
                         <div class="hero__cta rise" style="--d:3">
                             <a class="btn btn--solid" href="#wayfound">See Wayfound</a>
                             <button class="btn btn--ghost" type="button" data-qr>Show my QR</button>
@@ -765,15 +754,15 @@
 
                 <div class="chapter chapter--text" data-from="0.36" data-to="0.64">
                     <div>
-                        <h2 class="display chapter__big">Games got me<br>into <em>coding.</em></h2>
-                        <p class="chapter__sub">Now I mostly build things other people can use, like a map that finds step-free routes around U of T.</p>
+                        <h2 class="display chapter__big">Right now<br>that's <span class="hl">two things.</span></h2>
+                        <p class="chapter__sub">A pocket AI assistant I text through Discord, and a step-free campus router for U of T.</p>
                     </div>
                 </div>
 
                 <div class="chapter chapter--text chapter--right" data-from="0.7" data-to="0.97">
                     <div>
-                        <h2 class="display chapter__big">Oakville, Ontario.<br><em>Class of 2028.</em></h2>
-                        <p class="chapter__sub">Grade 11 at White Oaks Secondary, and Senior VP of the Engineering Club.</p>
+                        <h2 class="display chapter__big">Two hackathons.<br><span class="hl">Zero wins. So far.</span></h2>
+                        <p class="chapter__sub">ONHacks and Terminal X26 this year. Next one, I want to win.</p>
                     </div>
                 </div>
 
@@ -787,13 +776,13 @@
             <div class="wrap">
                 <div class="statement">
                     <div class="reveal">
-                        <p class="eyebrow">About me</p>
-                        <h2 class="h2">Student, builder, and a little too into <em>Valorant.</em></h2>
+                        <p class="eyebrow">About</p>
+                        <h2 class="h2">White Oaks Secondary, <span class="hl">class of 2028.</span></h2>
                     </div>
                     <div class="body reveal" style="--d:1">
-                        <p>I go to White Oaks Secondary in Oakville and I'll graduate in 2028. I got into coding through games, and now most of my free time goes into building things: websites, small AI tools, and the odd Pygame project.</p>
-                        <p>At school I'm <strong>Senior VP of the Engineering Club</strong>, I'm on the business side of our robotics team, and I compete in DECA. This year I went to two hackathons, ONHacks and Terminal X26.</p>
-                        <p>I've also volunteered for over 140 hours, packing meals and teaching beginners Python.</p>
+                        <p>Games got me into code. Now I mostly build tools: a campus router, an AI assistant that runs on my own PC, a Slack bot for hackathon teams, and a few Pygame games.</p>
+                        <p>At school I'm <strong>Senior VP of the Engineering Club</strong>, I'm on the business side of the robotics team, and I compete in DECA in finance and marketing.</p>
+                        <p>I've volunteered 140+ hours, packing meals and teaching beginners Python. After high school, the plan is engineering.</p>
                     </div>
                 </div>
 
@@ -819,14 +808,14 @@
             <div class="wrap">
                 <div class="head">
                     <div class="reveal">
-                        <p class="eyebrow">The project I'm proudest of</p>
+                        <p class="eyebrow">The one I'm proudest of</p>
                         <h2 class="h2">Wayfound</h2>
                     </div>
                     <div class="reveal" style="--d:1">
-                        <p class="lede">A 3D map of U of T's St. George campus that finds routes with no stairs, all the way to a door you can actually get through. My team and I built it at ONHacks 2026, my first in-person hackathon.</p>
+                        <p class="lede">A step-free campus router for U of T. You pick a room and it finds a route with no stairs, right up to a door you can actually get through. Two of us built it at ONHacks 2026. I found the map data and built the interface.</p>
                         <div class="links">
                             <a class="link" href="https://aaru1801.github.io/wayfound/" target="_blank" rel="noopener">Try it ↗</a>
-                            <a class="link" href="https://github.com/Aaru1801/wayfound" target="_blank" rel="noopener">See the code ↗</a>
+                            <a class="link" href="https://github.com/Aaru1801/wayfound" target="_blank" rel="noopener">Code ↗</a>
                         </div>
                     </div>
                 </div>
@@ -842,29 +831,30 @@
 
                     <div class="wf__steps">
                         <div class="wf-step is-on">
-                            <span class="wf-step__num">one</span>
-                            <h3 class="h3">Pick where you're going</h3>
-                            <p>Type a building or a room like BA 1130. Wayfound follows real mapped paths and shows you three options: just walking, fewer stairs, or no stairs at all. From Polish Combatants' Hall to Hart House, the step-free way is only 19 metres longer.</p>
+                            <span class="wf-step__num">Step 1</span>
+                            <h3 class="h3">Pick a room</h3>
+                            <p>Type a building or a room like BA 1130. It routes along real mapped paths and gives you three options: walking, fewer stairs, or no stairs. From Polish Combatants' Hall to Hart House, step-free is only 19 m longer.</p>
                         </div>
                         <div class="wf-step">
-                            <span class="wf-step__num">two</span>
-                            <h3 class="h3">Know which door to use</h3>
-                            <p>Not every entrance is step-free, so it tells you which one is and how to find it: "A powered door is located at the bottom of a ramp along the south side of Hart House." We sorted 346 entrance descriptions from U of T's campus map to get there.</p>
+                            <span class="wf-step__num">Step 2</span>
+                            <h3 class="h3">Find the right door</h3>
+                            <p>Not every entrance is step-free, so it tells you which one is and how to find it. Hart House: "A powered door is located at the bottom of a ramp along the south side." That comes from 346 entrance descriptions on U of T's campus map, each sorted into step-free, stairs or unclear.</p>
                         </div>
                         <div class="wf-step">
-                            <span class="wf-step__num">three</span>
-                            <h3 class="h3">Find the room, not just the building</h3>
-                            <p>Ask for MS 2158 and it takes you to the right entrance of the Medical Sciences Building, then tells you the room is on the second floor.</p>
+                            <span class="wf-step__num">Step 3</span>
+                            <h3 class="h3">Get to the room</h3>
+                            <p>Ask for MS 2158 and it picks the right entrance to Medical Sciences, then tells you the room is on floor 2. It reads the floor straight from the room number.</p>
                         </div>
                         <div class="wf-step">
-                            <span class="wf-step__num">four</span>
-                            <h3 class="h3">Show what the campus should fix</h3>
-                            <p>The access audit tested 5,253 trips. The step-free route was longer on 47% of them. It ranks the stairs worth fixing first: the ones near Hart House alone would save 22.9 km across 802 trips.</p>
+                            <span class="wf-step__num">Step 4</span>
+                            <h3 class="h3">Show what to fix</h3>
+                            <p>The access audit runs 5,253 trips across campus. The step-free route was longer on 47% of them. Then it ranks which stairs to fix first. Fixing the ones near Hart House would save 22.9 km over 802 trips.</p>
                         </div>
                         <div class="wf-step">
-                            <span class="wf-step__num">five</span>
-                            <h3 class="h3">Works on your phone</h3>
-                            <p>It runs right in the browser, and the whole campus is built in, so it doesn't need to load anything while you're walking around.</p>
+                            <span class="wf-step__num">How I built it</span>
+                            <h3 class="h3">Open data, one file</h3>
+                            <p>I found the map data, all of it open: 3,667 building shapes from the City of Toronto, 12,961 path segments and 210 stairways from OpenStreetMap, and the door descriptions from U of T. Then I built the interface on top. The whole campus ships in one file, so nothing loads while you walk.</p>
+                            <p>Next: a campus switcher. Waterloo and McMaster are already in the data, the interface just can't show them yet.</p>
                         </div>
                     </div>
                 </div>
@@ -876,48 +866,48 @@
             <div class="wrap">
                 <div class="head">
                     <div class="reveal">
-                        <p class="eyebrow">More projects</p>
-                        <h2 class="h2">Other things I've <em>made</em></h2>
+                        <p class="eyebrow">Projects</p>
+                        <h2 class="h2">Everything <span class="hl">else.</span></h2>
                     </div>
                 </div>
 
                 <ul class="projects">
                     <li class="proj reveal">
-                        <div><h3 class="proj__name">Conduit</h3><span class="proj__kind">Terminal X26 hackathon</span></div>
-                        <p class="proj__desc">You say a coding task into your phone, and it gets sent to whichever teammate's laptop is free. It does the work there and reads the result back out loud. My team built it in six hours.</p>
+                        <div><h3 class="proj__name">Conduit</h3><span class="proj__kind">Terminal X26, Nov 2026</span></div>
+                        <p class="proj__desc">Say a coding task into your phone. The main computer sends it to whichever teammate's laptop is free, that laptop does the work and streams its logs back, and the phone reads out the result. Built in six hours. I worked on the voice side and the interface, and my laptop was one of the workers.</p>
                         <div class="proj__links"><a class="link" href="https://github.com/Aaru1801/TerminalX26" target="_blank" rel="noopener">Code ↗</a></div>
                     </li>
                     <li class="proj reveal" data-img="assets/axion.jpg">
-                        <div><h3 class="proj__name">Axion AI</h3><span class="proj__kind">Live website</span></div>
-                        <p class="proj__desc">A coach for Valorant. It pulls your rank and last five matches, gives you a score, and lets you ask an AI coach about agents, maps and economy. I made it because I was sick of switching between stat sites and YouTube.</p>
+                        <div><h3 class="proj__name">Axion AI</h3><span class="proj__kind">Live site</span></div>
+                        <p class="proj__desc">A game coach. It pulls your Valorant rank and last five competitive matches, scores how you played, and has a Gemini coach for agents, maps and economy. FastAPI backend, plain HTML and JS on the front, hosted on Vercel. Stats only work for NA accounts so far, and Google sign-in is cosmetic for now.</p>
                         <div class="proj__links">
                             <a class="link" href="https://axion-coach.vercel.app/" target="_blank" rel="noopener">Visit ↗</a>
                             <a class="link" href="https://github.com/aa123480/Axion-AI" target="_blank" rel="noopener">Code ↗</a>
                         </div>
                     </li>
                     <li class="proj reveal">
-                        <div><h3 class="proj__name">ATLAS</h3><span class="proj__kind">Runs offline</span></div>
-                        <p class="proj__desc">An AI assistant that runs entirely on my own PC with no internet. I tried models from 30B down to 9B to find the best one my hardware could actually handle.</p>
+                        <div><h3 class="proj__name">ATLAS</h3><span class="proj__kind">Pocket AI assistant</span></div>
+                        <p class="proj__desc">A Hermes agent running locally on Ollama, connected to Notion and Discord. The model runs on my own PC, and Discord is how I reach it from my phone. I tested models from 30B down to 9B to find the best one my hardware could actually run.</p>
                         <div class="proj__links"><span class="proj__note">Not public yet</span></div>
                     </li>
                     <li class="proj reveal">
                         <div><h3 class="proj__name">Gearhead</h3><span class="proj__kind">Slack bot</span></div>
-                        <p class="proj__desc">A Slack bot for hackathon teams. Ask it a coding or hardware question and it answers with Gemini. It also tells jokes and cat facts, because why not.</p>
+                        <p class="proj__desc">A Slack bot for hackathon teams. /gearhead-ai answers coding and hardware questions with Gemini 2.5 Flash. It also has /gearhead-joke and /gearhead-catfact, for morale.</p>
                         <div class="proj__links"><a class="link" href="https://github.com/aa123480/Gearhead-Slack-Bot" target="_blank" rel="noopener">Code ↗</a></div>
                     </li>
                     <li class="proj reveal" data-img="assets/climate-control.jpg">
                         <div><h3 class="proj__name">Climate Control</h3><span class="proj__kind">Pygame</span></div>
-                        <p class="proj__desc">An arcade game where you grab the things polluting the city, like oil and fossil fuels, before they wreck it. It has levels, scoring and saved stats.</p>
+                        <p class="proj__desc">An arcade game about CO₂. You grab the things pumping it out, like oil and fossil fuels, before they wreck the city. Levels, scoring and stats that save between runs.</p>
                         <div class="proj__links"><a class="link" href="https://github.com/aa123480/Climate-Control" target="_blank" rel="noopener">Code ↗</a></div>
                     </li>
                     <li class="proj reveal">
                         <div><h3 class="proj__name">Mastermind</h3><span class="proj__kind">Pygame</span></div>
-                        <p class="proj__desc">The code-breaking board game. Four colours, eight guesses, and it keeps track of your wins and losses.</p>
+                        <p class="proj__desc">The code-breaking board game. Four colours, eight guesses, and your wins and losses save between games.</p>
                         <div class="proj__links"><a class="link" href="https://github.com/aa123480/Mastermind-Game" target="_blank" rel="noopener">Code ↗</a></div>
                     </li>
                     <li class="proj reveal">
                         <div><h3 class="proj__name">Tic-Tac-Toe</h3><span class="proj__kind">Python</span></div>
-                        <p class="proj__desc">Two players, one terminal, and a lot of checking for three in a row.</p>
+                        <p class="proj__desc">Two players, one terminal.</p>
                         <div class="proj__links"><a class="link" href="https://github.com/aa123480/Tic-Tac-Toe" target="_blank" rel="noopener">Code ↗</a></div>
                     </li>
                 </ul>
@@ -931,7 +921,7 @@
                 <div class="head">
                     <div class="reveal">
                         <p class="eyebrow">Hackathons</p>
-                        <h2 class="h2">Two hackathons, <em>two things shipped.</em></h2>
+                        <h2 class="h2">Two in 2026. <span class="hl">Both shipped.</span></h2>
                     </div>
                 </div>
 
@@ -940,10 +930,10 @@
                         <div class="panel__media" data-parallax><img src="assets/wayfound-crop.jpg" alt="Close-up of the Wayfound campus map with a route drawn in green" loading="lazy"></div>
                         <div class="scrim"></div>
                         <div class="panel__copy">
-                            <p class="eyebrow">2026 · My first in-person one</p>
-                            <h3 class="h3">ONHacks</h3>
-                            <p>This is where we built Wayfound: step-free routes around U of T for new students and visitors.</p>
-                            <div class="links"><a class="link" href="#wayfound">See how it works ↑</a></div>
+                            <p class="eyebrow">ONHacks · 2026</p>
+                            <h3 class="h3">My first in-person hackathon</h3>
+                            <p>Two of us built Wayfound, a step-free router for U of T. I found the map data and built the interface.</p>
+                            <div class="links"><a class="link" href="#wayfound">How it works ↑</a></div>
                         </div>
                     </article>
 
@@ -954,12 +944,11 @@
                         </div>
                         <div class="scrim"></div>
                         <div class="panel__copy">
-                            <p class="eyebrow">Nov 28, 2026 · TMU, Toronto</p>
-                            <h3 class="h3">Terminal X26</h3>
-                            <span class="panel__by">Run by CANtutor</span>
-                            <p>Six hours to build and ship a web app, up against university and high school teams. We built Conduit, the phone-to-laptop task runner.</p>
-                            <p class="panel__facts">6 hours · 75 teams · $10K in prizes</p>
-                            <div class="links"><a class="link" href="https://github.com/Aaru1801/TerminalX26" target="_blank" rel="noopener">See the code ↗</a></div>
+                            <p class="eyebrow">Terminal X26 · Nov 28, 2026 · TMU</p>
+                            <h3 class="h3">Six hours, 75 teams</h3>
+                            <span class="panel__by">Run by CANtutor, with university and high school teams going for $10K in prizes</span>
+                            <p>We built Conduit, which sends coding tasks from your phone to a free laptop on the team. I worked on the voice side and the interface, and ran one of the worker laptops.</p>
+                            <div class="links"><a class="link" href="https://github.com/Aaru1801/TerminalX26" target="_blank" rel="noopener">Code ↗</a></div>
                         </div>
                     </article>
                 </div>
@@ -972,7 +961,7 @@
                 <div class="detail">
                     <div class="detail__head reveal">
                         <p class="eyebrow">Experience</p>
-                        <h2 class="h2">Outside of <em>code</em></h2>
+                        <h2 class="h2">Outside of <span class="hl">code.</span></h2>
                     </div>
 
                     <div>
@@ -981,7 +970,7 @@
                             <div>
                                 <h3 class="exp__title">Senior Vice President</h3>
                                 <p class="exp__org">Engineering Club, White Oaks Secondary</p>
-                                <p class="exp__desc">I work with the other executives to plan the club's projects and events, and help decide what we build next.</p>
+                                <p class="exp__desc">I plan the club's projects and events with the other execs and help pick what we build next.</p>
                             </div>
                         </div>
                         <div class="exp reveal">
@@ -989,7 +978,7 @@
                             <div>
                                 <h3 class="exp__title">Business team</h3>
                                 <p class="exp__org">WOSS Robotics</p>
-                                <p class="exp__desc">I'm on the business side of our robotics team instead of the build side.</p>
+                                <p class="exp__desc">Business side of the robotics team, not the build side.</p>
                             </div>
                         </div>
                         <div class="exp reveal">
@@ -997,7 +986,7 @@
                             <div>
                                 <h3 class="exp__title">DECA competitor</h3>
                                 <p class="exp__org">White Oaks Secondary</p>
-                                <p class="exp__desc">Finance and marketing case competitions at regionals and provincials. You get a case, a little time to prepare, and then you pitch it to a judge.</p>
+                                <p class="exp__desc">Finance and marketing case competitions at regionals and provincials. You get a case, a short prep window, then you pitch it to a judge.</p>
                             </div>
                         </div>
                         <div class="exp reveal">
@@ -1005,7 +994,7 @@
                             <div>
                                 <h3 class="exp__title">Volunteering, 140+ hours</h3>
                                 <p class="exp__org">Kids Against Hunger, Burlington VegFest, Python tutoring</p>
-                                <p class="exp__desc">Packing meals for families who need them, helping people sort their waste at VegFest, and teaching beginners their first bit of Python.</p>
+                                <p class="exp__desc">Packing meals with Kids Against Hunger, helping with waste sorting at Burlington VegFest, and teaching beginners Python.</p>
                             </div>
                         </div>
                     </div>
@@ -1018,7 +1007,7 @@
                     </div>
                     <div class="reveal" style="--d:1">
                         <h3>AI</h3>
-                        <p>Gemini API, Ollama and local models, voiceOS</p>
+                        <p>Gemini API, Ollama, Hermes Agent, voiceOS</p>
                     </div>
                     <div class="reveal" style="--d:2">
                         <h3>Everything else</h3>
@@ -1034,19 +1023,18 @@
                 <div class="contact">
                     <div class="reveal">
                         <p class="eyebrow">Contact</p>
-                        <h2 class="display" style="font-size: clamp(2.6rem, 7vw, 6.2rem)">Let's build<br><em>something.</em></h2>
-                        <p class="body" style="margin-top: 1.6rem">Email is the fastest way to reach me. Or scan the code to find me on LinkedIn.</p>
+                        <h2 class="display" style="font-size: clamp(2.6rem, 7vw, 6.2rem)">Say <span class="hl">hi.</span></h2>
+                        <p class="body" style="margin-top: 1.6rem">Email is the fastest way to reach me. For LinkedIn, scan the code.</p>
                         <a class="contact__email" href="mailto:aaravdhamija@gmail.com">aaravdhamija@gmail.com</a>
                         <div class="contact__links">
                             <a href="https://www.linkedin.com/in/aarav-dhamija/" target="_blank" rel="noopener"><span>LinkedIn</span><span>aarav-dhamija ↗</span></a>
                             <a href="https://github.com/aa123480" target="_blank" rel="noopener"><span>GitHub</span><span>aa123480 ↗</span></a>
-                            <a href="mailto:aaravdhamija@gmail.com"><span>Email</span><span>say hi →</span></a>
                         </div>
                     </div>
 
                     <figure class="qr reveal" style="--d:1" data-qr role="button" tabindex="0" aria-label="Show the QR code full screen">
                         <img src="assets/linkedin-qr.svg" width="232" height="232" alt="QR code that opens Aarav Dhamija's LinkedIn profile">
-                        <figcaption>Scan to connect on LinkedIn. Tap to make it bigger.</figcaption>
+                        <figcaption>Scan for my LinkedIn. Tap to make it bigger.</figcaption>
                     </figure>
                 </div>
             </div>
