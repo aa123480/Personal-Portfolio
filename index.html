@@ -9,6 +9,9 @@
     <meta property="og:title" content="Aarav Dhamija">
     <meta property="og:description" content="Grade 11 in Oakville, Ontario. I build things I actually want to use, like Wayfound, a step-free campus router for U of T.">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230a1a33'/%3E%3Cpath d='M6 50 L24 22 L33 34 L41 24 L58 50 Z' fill='%2372C7FF'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://w.soundcloud.com">
+    <link rel="preconnect" href="https://api-widget.soundcloud.com">
+    <script async src="https://w.soundcloud.com/player/api.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500&display=swap" rel="stylesheet">
@@ -868,6 +871,10 @@
 </head>
 <body>
 
+    <!-- the music player loads first so the song can start as early as possible -->
+    <iframe class="sc" id="scPlayer" title="Background music" allow="autoplay" tabindex="-1" aria-hidden="true"
+        src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Flucky-peters-petzy%2Fmention-me-tunezjam-com&auto_play=false&visual=false&show_artwork=false&show_comments=false&show_user=false&sharing=false&buying=false&download=false"></iframe>
+
     <nav class="nav" id="nav" aria-label="Main">
         <div class="nav__side">
             <a class="nav__link" href="#about">About</a>
@@ -975,7 +982,7 @@
         <section class="section" id="about">
             <div class="wrap">
                 <p class="eyebrow reveal">About</p>
-                <h2 class="statement-big" id="statement">I'm Aarav, a Grade 11 student in Oakville. I've built a <span class="hl">step-free router for U of T</span> <span class="thumb" style="background-image: url(assets/wayfound.jpg)" role="img" aria-label="Wayfound"></span>, an AI assistant I text through Discord, an AI coach for Valorant <span class="thumb" style="background-image: url(assets/axion.jpg)" role="img" aria-label="Axion AI"></span> and a few games <span class="thumb" style="background-image: url(assets/climate-control.jpg)" role="img" aria-label="Climate Control"></span>. Next stop: <span class="hl">engineering</span> at university.</h2>
+                <h2 class="statement-big" id="statement">I'm Aarav, a Grade 11 student in Oakville. I've built a <span class="hl">step-free router for U of T</span> <span class="thumb" style="background-image: url(assets/wayfound.jpg)" role="img" aria-label="Wayfound"></span>, an AI assistant I text through Discord, an AI coach for Valorant <span class="thumb" style="background-image: url(assets/axion.jpg)" role="img" aria-label="Axion AI"></span> and a few games <span class="thumb" style="background-image: url(assets/climate-control.jpg)" role="img" aria-label="Climate Control"></span>. Next stop: <span class="hl">Software Engineering at Waterloo.</span></h2>
 
                 <div class="stats">
                     <div class="stat reveal">
@@ -1312,10 +1319,9 @@
 
         // Music: "Mention Me", played from SoundCloud so the song isn't hosted here.
         // It tries to start as soon as the page opens. Most browsers block sound
-        // until you've clicked or tapped once, so if that happens it starts on
-        // your first click instead. Plays from 0:05 to the end, then loops.
-        const TRACK = 'https://soundcloud.com/lucky-peters-petzy/mention-me-tunezjam-com';
-        const CLIP_START = 5000, FADE = 2000, VOLUME = 55;
+        // until you've clicked, tapped or pressed a key, so it keeps trying on
+        // every one of those until it plays. Plays from 0:05 to the end, then loops.
+        const CLIP_START = 5000, FADE = 600, VOLUME = 85;
         const soundBtn = document.getElementById('soundBtn');
         const soundLabel = soundBtn.querySelector('.sound__label');
         let widget = null, widgetReady = false, playing = false, duration = 0, blockedTimer = null, resumeOnShow = false;
@@ -1353,35 +1359,22 @@
             if (widget) widget.pause();
         }
 
-        // the player loads right away so it can try to start straight away
-        (function loadMusic() {
-            const iframe = document.createElement('iframe');
-            iframe.className = 'sc';
-            iframe.title = 'Background music';
-            iframe.allow = 'autoplay';
-            iframe.tabIndex = -1;
-            iframe.setAttribute('aria-hidden', 'true');
-            iframe.src = 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(TRACK) +
-                '&auto_play=false&visual=false&show_artwork=false&show_comments=false&show_user=false&sharing=false&buying=false&download=false';
-            document.body.appendChild(iframe);
-
-            const api = document.createElement('script');
-            api.src = 'https://w.soundcloud.com/player/api.js';
-            api.onload = () => {
-                widget = SC.Widget(iframe);
-                const E = SC.Widget.Events;
-                widget.bind(E.READY, () => {
-                    widgetReady = true;
-                    widget.setVolume(0);
-                    widget.getDuration(d => { duration = d; });
-                    if (!musicOff) startMusic();
-                });
-                widget.bind(E.PLAY, () => { playing = true; clearTimeout(blockedTimer); updateSoundBtn(); });
-                widget.bind(E.PAUSE, () => { playing = false; updateSoundBtn(); });
-                widget.bind(E.FINISH, () => { widget.seekTo(CLIP_START); widget.play(); });
-                widget.bind(E.PLAY_PROGRESS, e => shapeVolume(e.currentPosition));
-            };
-            document.head.appendChild(api);
+        // the player iframe is at the top of the page; hook it up as soon as SoundCloud's script is in
+        (function hookUpPlayer() {
+            if (!window.SC) { setTimeout(hookUpPlayer, 50); return; }
+            widget = SC.Widget(document.getElementById('scPlayer'));
+            const E = SC.Widget.Events;
+            widget.bind(E.READY, () => {
+                widgetReady = true;
+                widget.setVolume(0);
+                widget.seekTo(CLIP_START);
+                widget.getDuration(d => { duration = d; });
+                if (!musicOff) startMusic();
+            });
+            widget.bind(E.PLAY, () => { playing = true; clearTimeout(blockedTimer); updateSoundBtn(); });
+            widget.bind(E.PAUSE, () => { playing = false; updateSoundBtn(); });
+            widget.bind(E.FINISH, () => { widget.seekTo(CLIP_START); widget.play(); });
+            widget.bind(E.PLAY_PROGRESS, e => shapeVolume(e.currentPosition));
         })();
 
         soundBtn.addEventListener('click', () => {
@@ -1390,13 +1383,24 @@
             try { localStorage.setItem('music', turnOn ? 'on' : 'off'); } catch (e) {}
         });
 
-        // if the browser blocked it, the first click, tap or key press starts it
-        function firstTouch(e) {
-            if (soundBtn.contains(e.target)) return;
-            ['pointerdown', 'keydown', 'touchend'].forEach(t => window.removeEventListener(t, firstTouch, true));
-            if (!musicOff && !playing) startMusic();
+        // if the browser blocked it, keep trying on every click, tap, key press and
+        // scroll until it plays. Scrolling alone usually isn't enough for the browser,
+        // but the first tap or click always is.
+        const nudgeEvents = ['pointerdown', 'keydown', 'touchstart', 'touchend', 'click', 'wheel', 'scroll'];
+        let lastNudge = 0;
+
+        function nudgeMusic(e) {
+            if (playing || musicOff) {
+                nudgeEvents.forEach(t => window.removeEventListener(t, nudgeMusic, true));
+                return;
+            }
+            if (e.target && e.target.nodeType === 1 && soundBtn.contains(e.target)) return;
+            const now = Date.now();
+            if (now - lastNudge < 250) return;
+            lastNudge = now;
+            startMusic();
         }
-        ['pointerdown', 'keydown', 'touchend'].forEach(t => window.addEventListener(t, firstTouch, true));
+        nudgeEvents.forEach(t => window.addEventListener(t, nudgeMusic, { capture: true, passive: true }));
 
         // pause when you switch tabs, pick back up when you come back
         document.addEventListener('visibilitychange', () => {
