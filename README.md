@@ -4,7 +4,7 @@
 ## What's on it
 
 - **The mountains.** The top of the page is a 3D blue mountain range. Scrolling flies you down a valley toward the big peak while the night sky turns into a blue dawn. If your browser can't do 3D it shows a flat drawing of the mountains instead.
-- **About me**, a few numbers, and what I'm aiming for.
+- **About me** and a few numbers.
 - **Featured project**: Wayfound right now. To feature something else, edit the block marked `Featured project` in `index.html` (text, links and screenshots). Nothing else needs to change.
 - **All projects**: Wayfound, Conduit, Axion AI, ATLAS, Gearhead, Climate Control, Mastermind and Tic-Tac-Toe.
 - **Hackathons**: ONHacks 2026 and Terminal X26.

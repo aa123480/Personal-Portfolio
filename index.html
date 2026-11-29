@@ -498,12 +498,6 @@
         .odo__strip { display: block; transition: transform 1.2s var(--ease); }
         .odo__strip span { display: block; height: 1em; line-height: 1; }
 
-        /* Goals (in About) */
-        .goals { margin-top: clamp(56px, 8vh, 110px); }
-        .goals ul { border-top: 1px solid var(--line); }
-        .goals li { display: grid; grid-template-columns: 1fr; gap: 6px; padding: 22px 0; border-bottom: 1px solid var(--line); font-size: clamp(1.4rem, 2.6vw, 2.2rem); font-weight: 300; line-height: 1.2; }
-        .goals li span { font-size: .72rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--light_blue); }
-
         /* Featured project: text on one side, screenshots that cycle on the other */
         .feature { display: grid; grid-template-columns: 1fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
         .feature__text .lede { margin-top: 1.2rem; }
@@ -664,10 +658,6 @@
             .qr { justify-self: end; }
         }
 
-        @media (min-width: 760px) {
-            .goals li { grid-template-columns: 220px 1fr; align-items: baseline; }
-        }
-
         @media (min-width: 1000px) {
             .feature { grid-template-columns: .8fr 1.2fr; }
         }
@@ -779,7 +769,6 @@
 
                 <div class="chapter" data-from="-1" data-to="0.3">
                     <div class="hero__inner">
-                        <p class="eyebrow rise" style="--d:0">Grade 11 · Oakville, Ontario</p>
                         <h1 class="display hero__title rise" style="--d:1">Aarav<br><span class="hl">Dhamija</span></h1>
                         <p class="hero__copy rise" style="--d:2">I build things I actually want to use.</p>
                         <div class="hero__cta rise" style="--d:3">
@@ -798,8 +787,8 @@
 
                 <div class="chapter chapter--text chapter--right" data-from="0.7" data-to="0.97">
                     <div>
-                        <h2 class="display chapter__big">Two hackathons.<br><span class="hl">Zero wins. So far.</span></h2>
-                        <p class="chapter__sub">ONHacks and Terminal X26 this year. Next one, I want to win.</p>
+                        <h2 class="display chapter__big">Oakville, Ontario.<br><span class="hl">Class of 2028.</span></h2>
+                        <p class="chapter__sub">Grade 11 at White Oaks Secondary, and Senior VP of the Engineering Club.</p>
                     </div>
                 </div>
 
@@ -814,12 +803,12 @@
                 <div class="statement">
                     <div class="reveal">
                         <p class="eyebrow">About</p>
-                        <h2 class="h2">White Oaks Secondary, <span class="hl">class of 2028.</span></h2>
+                        <h2 class="h2">Games got me into code. Now I mostly <span class="hl">build tools.</span></h2>
                     </div>
                     <div class="body reveal" style="--d:1">
-                        <p>Games got me into code. Now I mostly build tools: a campus router, an AI assistant that runs on my own PC, a Slack bot for hackathon teams, and a few Pygame games.</p>
+                        <p>A campus router, an AI assistant that runs on my own PC, a Slack bot for hackathon teams, and a few Pygame games.</p>
                         <p>At school I'm <strong>Senior VP of the Engineering Club</strong>, I'm on the business side of the robotics team, and I compete in DECA in finance and marketing.</p>
-                        <p>I've volunteered 140+ hours, packing meals and teaching beginners Python.</p>
+                        <p>I've volunteered 140+ hours, packing meals and teaching beginners Python. After high school, I want to study engineering.</p>
                     </div>
                 </div>
 
@@ -836,14 +825,6 @@
                         <div class="stat__value"><span class="odo" data-value="2" aria-hidden="true">2</span></div>
                         <p class="stat__label"><span class="sr-label">2 </span>hackathons this year</p>
                     </div>
-                </div>
-
-                <div class="goals">
-                    <p class="eyebrow reveal">What I'm aiming for</p>
-                    <ul>
-                        <li class="reveal"><span>Next</span>Win a hackathon.</li>
-                        <li class="reveal" style="--d:1"><span>After high school</span>Study engineering at university.</li>
-                    </ul>
                 </div>
             </div>
         </section>
