@@ -571,7 +571,7 @@
             height: 100%;
             object-fit: cover;
             opacity: 0;
-            transform: scale(var(--zoom, 1.12));
+            transform: scale(var(--zoom, 1.04));
             transition: opacity .7s var(--ease);
         }
 
@@ -1010,9 +1010,9 @@
                 <div class="feature__title" aria-hidden="true">Wayfound</div>
 
                 <div class="feature__media">
-                    <img class="is-on" src="assets/wayfound.jpg" alt="Wayfound showing a step-free route from Polish Combatants' Hall to Hart House" data-caption="Step-free route to Hart House">
-                    <img src="assets/wayfound-door.jpg" alt="Wayfound's door details for the accessible entrance at Hart House" data-caption="Which door is step-free" loading="lazy">
-                    <img src="assets/wayfound-audit.jpg" alt="Wayfound's access audit ranking which stairs to fix first" data-caption="Which stairs to fix first" loading="lazy">
+                    <img class="is-on" src="assets/wayfound.jpg" srcset="assets/wayfound.jpg 1600w, assets/wayfound-2x.jpg 2880w" sizes="100vw" alt="Wayfound showing a step-free route from Polish Combatants' Hall to Hart House" data-caption="Step-free route to Hart House">
+                    <img src="assets/wayfound-door.jpg" srcset="assets/wayfound-door.jpg 1600w, assets/wayfound-door-2x.jpg 2880w" sizes="100vw" alt="Wayfound's door details for the accessible entrance at Hart House" data-caption="Which door is step-free" loading="lazy">
+                    <img src="assets/wayfound-audit.jpg" srcset="assets/wayfound-audit.jpg 1600w, assets/wayfound-audit-2x.jpg 2880w" sizes="100vw" alt="Wayfound's access audit ranking which stairs to fix first" data-caption="Which stairs to fix first" loading="lazy">
                     <div class="feature__shade"></div>
                 </div>
 
@@ -1496,7 +1496,7 @@
             s.setProperty('--inset-y', `${(small ? 14 : 16) * (1 - grow)}%`);
             s.setProperty('--inset-x', `${(small ? 6 : 18) * (1 - grow)}%`);
             s.setProperty('--radius', `${18 * (1 - grow)}px`);
-            s.setProperty('--zoom', 1.12 - 0.12 * grow);
+            s.setProperty('--zoom', 1.04 - 0.04 * grow);
             s.setProperty('--label', 1 - smoothstep(0.05, 0.25, p));
             s.setProperty('--title', 1 - smoothstep(0.15, 0.4, p));
             s.setProperty('--shade', smoothstep(0.38, 0.58, p));
