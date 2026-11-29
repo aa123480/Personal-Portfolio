@@ -345,12 +345,87 @@
             100% { transform: scaleY(0); transform-origin: bottom; }
         }
 
-        .rise {
-            opacity: 0;
-            transform: translateY(26px);
+        /* hero text waits for the intro to finish (html gets .ready) */
+        .js .rise { opacity: 0; transform: translateY(26px); }
+
+        .js.ready .rise {
             animation: rise 1.1s var(--ease) forwards;
-            animation-delay: calc(var(--d, 0) * 120ms + 250ms);
+            animation-delay: calc(var(--d, 0) * 120ms + 100ms);
         }
+
+        .hero__fg { position: absolute; inset: 0; z-index: 2; will-change: transform, opacity; }
+        #contours { transform-origin: 50% 35%; will-change: transform; }
+
+        /* Landing intro */
+        .intro { display: none; }
+
+        .js .intro {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: grid;
+            place-items: center;
+            align-content: center;
+            gap: 30px;
+            background: var(--bg);
+            transition: transform 1s var(--ease);
+            cursor: pointer;
+        }
+
+        .intro.is-done { transform: translateY(-100%); }
+
+        .intro__word {
+            font-size: clamp(1.3rem, 3.4vw, 2.6rem);
+            font-weight: 300;
+            letter-spacing: .5em;
+            padding-left: .5em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .intro__word span {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(70%);
+            animation: letter .9s var(--ease) forwards;
+            animation-delay: calc(var(--i) * 45ms + 120ms);
+        }
+
+        .intro__word .sp { width: .35em; }
+
+        @keyframes letter { to { opacity: 1; transform: none; } }
+
+        .intro__line { width: min(280px, 60vw); height: 1px; background: var(--line); overflow: hidden; }
+
+        .intro__line i {
+            display: block;
+            height: 100%;
+            background: var(--light_blue);
+            transform: scaleX(0);
+            transform-origin: left;
+            animation: load 1.35s var(--ease) .2s forwards;
+        }
+
+        @keyframes load { to { transform: scaleX(1); } }
+
+        .intro__meta {
+            position: absolute;
+            left: var(--gutter);
+            right: var(--gutter);
+            bottom: 32px;
+            display: flex;
+            justify-content: space-between;
+            font-family: var(--mono);
+            font-size: .64rem;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: var(--ink_dim);
+        }
+
+        /* Headings that slide up word by word */
+        .js [data-split] .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+        .js [data-split] .w > span { display: inline-block; transform: translateY(110%); transition: transform 1.1s var(--ease); }
+        .js [data-split].is-in .w > span { transform: none; }
 
         @keyframes rise { to { opacity: 1; transform: none; } }
 
@@ -776,9 +851,10 @@
             background: #000;
         }
 
-        .panel__media { position: absolute; inset: 0; transition: transform 1.6s var(--ease); }
-        .panel__media img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
-        .panel:hover .panel__media { transform: scale(1.03); }
+        /* taller than the card so it can move slower than the page (parallax) */
+        .panel__media { position: absolute; inset: -7% 0; transform: translate3d(0, var(--py, 0px), 0); }
+        .panel__media img { width: 100%; height: 100%; object-fit: cover; object-position: center top; transition: transform 1.6s var(--ease); }
+        .panel:hover .panel__media img { transform: scale(1.04); }
 
         .panel__copy {
             position: absolute;
@@ -953,6 +1029,158 @@
 
         .footer__row a:hover { color: var(--ink); }
 
+        /* Build / Ship */
+        .split {
+            display: grid;
+            justify-items: center;
+            gap: .04em;
+            padding: clamp(80px, 14vh, 170px) 0;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .split__word {
+            display: block;
+            font-size: clamp(4rem, 17vw, 16rem);
+            font-weight: 300;
+            line-height: .86;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            will-change: transform;
+        }
+
+        /* paint the stroke first so only the outside edge shows */
+        .split__word--stroke { color: var(--bg); -webkit-text-stroke: 2px var(--light_blue); paint-order: stroke fill; }
+
+        .split__cap {
+            margin-top: 2.6rem;
+            font-family: var(--mono);
+            font-size: .68rem;
+            letter-spacing: .3em;
+            text-transform: uppercase;
+            color: var(--ink_dim);
+        }
+
+        /* Inside Conduit */
+        .inside { display: grid; grid-template-columns: 1fr; gap: clamp(28px, 4vw, 64px); }
+
+        .inside__media {
+            position: sticky;
+            top: 10px;
+            z-index: 2;
+            height: 48svh;
+            min-height: 360px;
+        }
+
+        .step {
+            min-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 2.4rem 0;
+            border-top: 1px solid var(--line);
+            opacity: .3;
+            transition: opacity .6s var(--ease);
+        }
+
+        .step.is-on { opacity: 1; }
+
+        .step__num {
+            display: block;
+            margin-bottom: 1.2rem;
+            font-family: var(--mono);
+            font-size: .68rem;
+            letter-spacing: .26em;
+            text-transform: uppercase;
+            color: var(--light_blue);
+        }
+
+        .step p { margin-top: 1rem; max-width: 44ch; color: var(--ink_dim); font-size: .98rem; }
+
+        .fleet {
+            position: relative;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: clamp(16px, 2.2vw, 30px);
+            overflow: hidden;
+            border: 1px solid var(--line);
+            background:
+                radial-gradient(60% 50% at 75% 5%, rgba(114, 199, 255, .1), transparent 70%),
+                linear-gradient(rgba(114, 199, 255, .04) 1px, transparent 1px) 0 0 / 32px 32px,
+                linear-gradient(90deg, rgba(114, 199, 255, .04) 1px, transparent 1px) 0 0 / 32px 32px,
+                #0a0c0f;
+            font-family: var(--mono);
+            font-size: clamp(.64rem, .82vw, .76rem);
+            color: var(--ink_dim);
+        }
+
+        .fleet__top { display: flex; justify-content: space-between; font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; }
+        .fleet__live i { display: inline-block; width: 6px; height: 6px; margin-right: 8px; border-radius: 50%; background: #5fd39a; box-shadow: 0 0 8px #5fd39a; }
+
+        .fbox {
+            padding: 11px 14px;
+            border: 1px solid var(--line);
+            background: rgba(16, 19, 23, .88);
+            transition: border-color .5s, background .5s, opacity .5s;
+        }
+
+        .fleet[data-step="1"] .fleet__say,
+        .fleet[data-step="2"] .fleet__mc,
+        .fleet[data-step="3"] .sub--1,
+        .fleet[data-step="4"] .fleet__out {
+            border-color: rgba(114, 199, 255, .65);
+            background: rgba(114, 199, 255, .08);
+        }
+
+        .fleet__say { display: flex; align-items: center; gap: 12px; color: var(--ink); font-family: 'Inter Tight', sans-serif; font-size: clamp(.86rem, 1.15vw, 1.02rem); }
+        .mic { position: relative; flex: 0 0 26px; height: 26px; border: 1px solid var(--line); border-radius: 50%; }
+        .mic::after { content: ''; position: absolute; inset: 8px; border-radius: 50%; background: var(--ink_dim); }
+        .fleet.s1 .mic::after { background: #e5484d; }
+        .fleet[data-step="1"] .mic::after { animation: pulse 1.1s ease-in-out infinite; }
+
+        @keyframes pulse { 50% { transform: scale(.6); opacity: .6; } }
+
+        .fleet__mc { display: flex; justify-content: space-between; align-items: center; }
+        .fleet__mc b { margin-right: 10px; color: var(--ink); font-weight: 500; letter-spacing: .12em; }
+        .size { padding: 3px 8px; border: 1px solid rgba(114, 199, 255, .5); color: var(--light_blue); opacity: 0; transform: translateX(8px); transition: opacity .5s, transform .6s var(--ease); }
+        .fleet.s2 .size { opacity: 1; transform: none; }
+
+        .fleet__subs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .sub { display: flex; flex-direction: column; gap: 6px; }
+        .sub b { color: var(--ink); font-weight: 500; }
+        .sub .st::before { content: '● idle'; color: #5b636c; }
+        .fleet.s3 .sub--1 .st::before { content: '● busy'; color: var(--light_blue); }
+        .fleet.s4 .sub--1 .st::before { content: '● done ✓'; color: #5fd39a; }
+        .cpu { display: block; height: 3px; background: rgba(255, 255, 255, .08); }
+        .cpu i { display: block; width: var(--w); height: 100%; background: #5b636c; transition: width 1.2s var(--ease), background .5s; }
+        .fleet.s3 .sub--1 .cpu i { width: 82%; background: var(--light_blue); }
+        .fleet.s4 .sub--1 .cpu i { width: 14%; background: #5fd39a; }
+
+        .fleet__route { color: var(--light_blue); opacity: 0; transition: opacity .5s; }
+        .fleet.s3 .fleet__route { opacity: 1; }
+
+        .fleet__logs { flex: 1; min-height: 0; overflow: hidden; line-height: 1.9; }
+        .fleet__logs span { display: block; opacity: 0; transform: translateY(6px); }
+        .fleet.s3 .fleet__logs span { animation: logline .45s var(--ease) forwards; animation-delay: calc(var(--i) * 420ms + 200ms); }
+
+        @keyframes logline { to { opacity: 1; transform: none; } }
+
+        .fleet__out { display: flex; align-items: center; gap: 12px; opacity: .3; }
+        .fleet.s4 .fleet__out { opacity: 1; color: var(--ink); }
+        .fleet__out .file { margin-left: auto; color: #5fd39a; }
+        .bars { display: flex; align-items: center; gap: 3px; height: 16px; }
+        .bars i { width: 3px; height: 30%; background: currentColor; }
+        .fleet.s4 .bars i { animation: talk .9s ease-in-out infinite; }
+        .fleet.s4 .bars i:nth-child(2) { animation-delay: .15s; }
+        .fleet.s4 .bars i:nth-child(3) { animation-delay: .3s; }
+        .fleet.s4 .bars i:nth-child(4) { animation-delay: .45s; }
+        .fleet.s4 .bars i:nth-child(5) { animation-delay: .6s; }
+
+        @keyframes talk { 50% { height: 100%; } }
+
         /* Bigger screens */
         @media (min-width: 760px) {
             .stats { grid-template-columns: repeat(4, 1fr); }
@@ -967,6 +1195,11 @@
             .panel--tall { margin-top: 12vh; }
             .contact { grid-template-columns: 1.3fr .7fr; }
             .qr { justify-self: end; }
+        }
+
+        @media (min-width: 960px) {
+            .inside { grid-template-columns: 1.05fr .95fr; align-items: start; }
+            .inside__media { top: calc(var(--nav_h) + 4vh); height: calc(100svh - var(--nav_h) - 8vh); max-height: 760px; }
         }
 
         @media (min-width: 1100px) {
@@ -991,6 +1224,10 @@
             .brand__full { display: none; }
             .brand__short { display: inline; }
             .scroll-cue { display: none; }
+            .fleet__top, .fleet__logs { display: none; }
+            .fleet__out .file { display: none; }
+            .step { min-height: 52vh; }
+            .intro__word { letter-spacing: .3em; padding-left: .3em; }
             .msg--extra { display: none; }
             .chat .msg:nth-child(3) { padding-bottom: 16px; }
             .rail__index { display: none; }
@@ -1009,7 +1246,7 @@
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
-            .rise { opacity: 1; transform: none; }
+            .js .rise { opacity: 1; transform: none; }
         }
     </style>
 </head>
@@ -1046,6 +1283,16 @@
         </div>
     </div>
 
+    <!-- Landing intro (plays once per visit) -->
+    <div class="intro" id="intro" aria-hidden="true">
+        <p class="intro__word">Aarav Dhamija</p>
+        <div class="intro__line"><i></i></div>
+        <div class="intro__meta">
+            <span>Portfolio</span>
+            <span>Oakville, ON · 2026</span>
+        </div>
+    </div>
+
     <main>
 
         <!-- Hero -->
@@ -1054,6 +1301,7 @@
             <div class="scrim scrim--vignette"></div>
             <div class="scrim scrim--bottom"></div>
 
+            <div class="hero__fg" id="heroFg">
             <div class="hero__inner">
                 <p class="eyebrow rise" style="--d:0">Student · Builder · Oakville, ON</p>
                 <h1 class="display hero__title rise" style="--d:1">Aarav<br><span class="hl">Dhamija</span></h1>
@@ -1069,6 +1317,7 @@
                 <div>Oakville, Ontario</div>
                 <div>Class of 2028</div>
             </div>
+            </div>
 
             <a class="scroll-cue" href="#about" aria-label="Scroll to about">Scroll<i></i></a>
         </header>
@@ -1077,13 +1326,13 @@
         <section class="section" id="about">
             <div class="wrap">
                 <div class="statement">
-                    <div class="reveal">
-                        <p class="eyebrow">01 — About</p>
-                        <h2 class="h2">Games got me into code. Now I build <span class="hl">things people use.</span></h2>
+                    <div>
+                        <p class="eyebrow reveal">01 — About</p>
+                        <h2 class="h2" data-split>Games got me into code. Now I build <span class="hl">things people use.</span></h2>
                     </div>
                     <div class="body reveal" style="--d:1">
                         <p>I'm a Grade 11 student at White Oaks Secondary School in Oakville, graduating in 2028. I'm into coding, building PCs, and figuring out how AI and business actually work.</p>
-                        <p>At school I'm <strong>Senior Vice President of the Engineering Club</strong>, on the Robotics business team, and a DECA competitor in finance and marketing. This year I went to my first in-person hackathon, ONHacks, where our team built Wayfound, and then to Terminal X26 in Toronto.</p>
+                        <p>At school I'm <strong>Senior Vice President of the Engineering Club</strong>, on the Robotics business team, and a DECA competitor in finance and marketing. This year I went to my first in-person hackathon, ONHacks, where our team built Wayfound, and then to Terminal X26 in Toronto, where we built Conduit.</p>
                         <p>Outside of school I've put in 140+ volunteer hours, packing food for families in need and tutoring beginners in Python. When I'm not coding it's probably Valorant, which is how Axion AI happened.</p>
                     </div>
                 </div>
@@ -1096,7 +1345,7 @@
                     </div>
                     <div class="stat reveal" style="--d:1">
                         <div class="stat__rule"></div>
-                        <div class="stat__value"><span class="odo" data-value="7" aria-hidden="true">7</span><span class="sr-only">7</span></div>
+                        <div class="stat__value"><span class="odo" data-value="8" aria-hidden="true">8</span><span class="sr-only">8</span></div>
                         <p class="stat__label">Projects built</p>
                     </div>
                     <div class="stat reveal" style="--d:2">
@@ -1119,11 +1368,35 @@
 
             <div class="rail__track" id="track">
 
-                <article class="slide" aria-roledescription="slide" aria-label="1 of 7: Wayfound">
+                <article class="slide" aria-roledescription="slide" aria-label="1 of 8: Conduit">
+                    <div class="slide__media art art--atlas" aria-hidden="true">
+                        <div class="term">
+                            <div class="term__bar"><i></i><i></i><i></i></div>
+<div class="term__body"><span class="you">phone ›</span> "Build a landing page for Conduit."
+mc ......... sized as <span class="ok">BT</span> (big task)
+route ...... BT → Sub #1. It is idle
+sub1 ....... writing index.html
+sub1 ....... streaming logs to the phone<span class="cursor"></span></div>
+                        </div>
+                    </div>
+                    <div class="scrim scrim--bottom"></div>
+                    <div class="slide__copy">
+                        <p class="slide__tag">01 — Terminal X26 · Team build</p>
+                        <h3 class="h2">Conduit</h3>
+                        <p class="slide__desc">Your computers keep working while you walk. Say a task into your phone and the main computer sizes it, picks the best free laptop on the team, runs it there with an AI coding agent, streams the logs back and reads the result out loud.</p>
+                        <ul class="pills"><li>TypeScript</li><li>Node.js</li><li>React</li><li>voiceOS</li><li>Cloudflare Tunnel</li></ul>
+                        <div class="slide__links">
+                            <a class="link-arrow" href="#conduit">How it works ↓</a>
+                            <a class="link-arrow" href="https://github.com/Aaru1801/TerminalX26" target="_blank" rel="noopener">Code ↗</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="slide" aria-roledescription="slide" aria-label="2 of 8: Wayfound">
                     <div class="slide__media"><img src="assets/wayfound.jpg" alt="Wayfound showing a step-free route to Hart House on a 3D map of the U of T campus" draggable="false"></div>
                     <div class="scrim scrim--bottom"></div>
                     <div class="slide__copy">
-                        <p class="slide__tag">01 — ONHacks 2026 · Team build</p>
+                        <p class="slide__tag">02 — ONHacks 2026 · Team build</p>
                         <h3 class="h2">Wayfound</h3>
                         <p class="slide__desc">Step-free, door-to-door routing across U of T's St. George campus on a 3D map built from open data. Type a room like BA 1130 and it walks you to a real door, then shows what the step-free route costs.</p>
                         <ul class="pills"><li>3D map</li><li>OpenStreetMap</li><li>City of Toronto open data</li><li>GitHub Pages</li></ul>
@@ -1134,14 +1407,14 @@
                     </div>
                 </article>
 
-                <article class="slide" aria-roledescription="slide" aria-label="2 of 7: Axion AI">
+                <article class="slide" aria-roledescription="slide" aria-label="3 of 8: Axion AI">
                     <div class="slide__media art art--axion" aria-hidden="true">
                         <span class="axion-word">AXION AI</span>
                         <span class="axion-sub">GAME COACH AND STATS</span>
                     </div>
                     <div class="scrim scrim--bottom"></div>
                     <div class="slide__copy">
-                        <p class="slide__tag">02 — Full stack · AI · Live</p>
+                        <p class="slide__tag">03 — Full stack · AI · Live</p>
                         <h3 class="h2">Axion AI</h3>
                         <p class="slide__desc">An AI coach for Valorant players. It pulls your rank and last five competitive matches, gives you a performance score, and lets you ask a Gemini-powered coach about agents, maps and economy instead of jumping between stat sites and YouTube.</p>
                         <ul class="pills"><li>Python</li><li>FastAPI</li><li>JavaScript</li><li>Gemini API</li><li>Vercel</li></ul>
@@ -1152,7 +1425,7 @@
                     </div>
                 </article>
 
-                <article class="slide" aria-roledescription="slide" aria-label="3 of 7: ATLAS">
+                <article class="slide" aria-roledescription="slide" aria-label="4 of 8: ATLAS">
                     <div class="slide__media art art--atlas" aria-hidden="true">
                         <div class="term">
                             <div class="term__bar"><i></i><i></i><i></i></div>
@@ -1166,7 +1439,7 @@ network ..................... <span class="ok">offline</span>
                     </div>
                     <div class="scrim scrim--bottom"></div>
                     <div class="slide__copy">
-                        <p class="slide__tag">03 — Local AI · Hardware</p>
+                        <p class="slide__tag">04 — Local AI · Hardware</p>
                         <h3 class="h2">ATLAS</h3>
                         <p class="slide__desc">A local AI assistant that runs completely offline on my own PC. I tested local models from 30B down to 9B parameters to find the best answers my hardware could actually run.</p>
                         <ul class="pills"><li>Ollama</li><li>Hermes Agent CLI</li><li>Local LLMs</li><li>Custom PC</li></ul>
@@ -1174,7 +1447,7 @@ network ..................... <span class="ok">offline</span>
                     </div>
                 </article>
 
-                <article class="slide" aria-roledescription="slide" aria-label="4 of 7: Gearhead Slack Bot">
+                <article class="slide" aria-roledescription="slide" aria-label="5 of 8: Gearhead Slack Bot">
                     <div class="slide__media art art--chat" aria-hidden="true">
                         <div class="chat">
                             <div class="chat__head"># general</div>
@@ -1191,7 +1464,7 @@ Latency: 41ms</pre></div></div>
                     </div>
                     <div class="scrim scrim--bottom"></div>
                     <div class="slide__copy">
-                        <p class="slide__tag">04 — JavaScript · Slack · AI</p>
+                        <p class="slide__tag">05 — JavaScript · Slack · AI</p>
                         <h3 class="h2">Gearhead Bot</h3>
                         <p class="slide__desc">A Slack bot that acts as a hackathon assistant. /gearhead-ai answers coding and hardware questions with Gemini 2.5 Flash, and there are quick commands for latency checks, cat facts and jokes.</p>
                         <ul class="pills"><li>Node.js</li><li>Slack Bolt</li><li>Gemini API</li><li>Axios</li></ul>
@@ -1201,12 +1474,12 @@ Latency: 41ms</pre></div></div>
                     </div>
                 </article>
 
-                <article class="slide" aria-roledescription="slide" aria-label="5 of 7: Climate Control">
+                <article class="slide" aria-roledescription="slide" aria-label="6 of 8: Climate Control">
                     <div class="slide__media slide__media--bright"><img src="assets/climate-control.jpg" alt="Climate Control start menu: pixel art city, half green and half polluted" loading="lazy" draggable="false"></div>
                     <div class="scrim scrim--left"></div>
                     <div class="scrim scrim--bottom"></div>
                     <div class="slide__copy">
-                        <p class="slide__tag">05 — Python · Pygame</p>
+                        <p class="slide__tag">06 — Python · Pygame</p>
                         <h3 class="h2">Climate Control</h3>
                         <p class="slide__desc">A 2D arcade game about CO₂. You pick up the stuff that's wrecking the city (oil, fossil fuels, deforestation) across levels, with scoring and a stats system that saves between runs.</p>
                         <ul class="pills"><li>Python</li><li>Pygame</li><li>Sprites</li><li>Level design</li></ul>
@@ -1216,7 +1489,7 @@ Latency: 41ms</pre></div></div>
                     </div>
                 </article>
 
-                <article class="slide" aria-roledescription="slide" aria-label="6 of 7: Mastermind">
+                <article class="slide" aria-roledescription="slide" aria-label="7 of 8: Mastermind">
                     <div class="slide__media art art--mastermind" aria-hidden="true">
                         <div class="board">
                             <div class="board__row"><i class="peg g"></i><i class="peg y"></i><i class="peg p"></i><i class="peg o"></i><span class="keys"><i class="w"></i><i class="w"></i><i></i><i></i></span></div>
@@ -1231,7 +1504,7 @@ Latency: 41ms</pre></div></div>
                     </div>
                     <div class="scrim scrim--bottom"></div>
                     <div class="slide__copy">
-                        <p class="slide__tag">06 — Python · Pygame · OOP</p>
+                        <p class="slide__tag">07 — Python · Pygame · OOP</p>
                         <h3 class="h2">Mastermind</h3>
                         <p class="slide__desc">Crack a 4-colour code in 8 guesses. The game marks exact matches and right-colour-wrong-spot guesses, keeps a win/loss record, and has a full Pygame interface.</p>
                         <ul class="pills"><li>Python</li><li>Pygame</li><li>OOP</li></ul>
@@ -1241,7 +1514,7 @@ Latency: 41ms</pre></div></div>
                     </div>
                 </article>
 
-                <article class="slide" aria-roledescription="slide" aria-label="7 of 7: Tic-Tac-Toe">
+                <article class="slide" aria-roledescription="slide" aria-label="8 of 8: Tic-Tac-Toe">
                     <div class="slide__media art art--ttt" aria-hidden="true">
 <div class="ttt"><span class="x">X</span> | <span class="o">O</span> | <span class="x">X</span>
 - | <span class="x">X</span> | <span class="o">O</span>
@@ -1249,7 +1522,7 @@ Latency: 41ms</pre></div></div>
                     </div>
                     <div class="scrim scrim--bottom"></div>
                     <div class="slide__copy">
-                        <p class="slide__tag">07 — Python · Terminal</p>
+                        <p class="slide__tag">08 — Python · Terminal</p>
                         <h3 class="h2">Tic-Tac-Toe</h3>
                         <p class="slide__desc">Two-player Tic-Tac-Toe in the terminal: turns, win checks across rows, columns and diagonals, and ties. Small, but it's where my game projects started.</p>
                         <ul class="pills"><li>Python</li><li>Game loop</li></ul>
@@ -1269,18 +1542,19 @@ Latency: 41ms</pre></div></div>
                 </div>
 
                 <div class="rail__index" id="railIndex">
-                    <button type="button">Wayfound 01</button>
-                    <button type="button">Axion AI 02</button>
-                    <button type="button">ATLAS 03</button>
-                    <button type="button">Gearhead 04</button>
-                    <button type="button">Climate Control 05</button>
-                    <button type="button">Mastermind 06</button>
-                    <button type="button">Tic-Tac-Toe 07</button>
+                    <button type="button">Conduit 01</button>
+                    <button type="button">Wayfound 02</button>
+                    <button type="button">Axion AI 03</button>
+                    <button type="button">ATLAS 04</button>
+                    <button type="button">Gearhead 05</button>
+                    <button type="button">Climate Control 06</button>
+                    <button type="button">Mastermind 07</button>
+                    <button type="button">Tic-Tac-Toe 08</button>
                 </div>
             </div>
 
             <div class="rail__nav">
-                <span class="rail__count" id="railCount" aria-live="polite"><b>01</b> / 07</span>
+                <span class="rail__count" id="railCount" aria-live="polite"><b>01</b> / 08</span>
                 <button class="sqbtn" id="railPrev" type="button" aria-label="Previous project">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 5l-7 7 7 7"/></svg>
                 </button>
@@ -1290,20 +1564,27 @@ Latency: 41ms</pre></div></div>
             </div>
         </section>
 
+        <!-- Big words that drift apart as you scroll -->
+        <section class="split" aria-label="Build, ship">
+            <span class="split__word" data-drift="-1">Build</span>
+            <span class="split__word split__word--stroke" data-drift="1">Ship</span>
+            <p class="split__cap reveal">Then do it again, faster</p>
+        </section>
+
         <!-- Hackathons -->
         <section class="section" id="hacks">
             <div class="wrap">
                 <div class="hacks__head">
-                    <div class="reveal">
-                        <p class="eyebrow">03 — Hackathons</p>
-                        <h2 class="h2">Building on a <span class="hl">clock.</span></h2>
+                    <div>
+                        <p class="eyebrow reveal">03 — Hackathons</p>
+                        <h2 class="h2" data-split>Building on a <span class="hl">clock.</span></h2>
                     </div>
                     <p class="lede reveal" style="--d:1">Two in-person hackathons in 2026. Nothing teaches you faster than a deadline, a team, and a demo that has to work.</p>
                 </div>
 
                 <div class="duo">
                     <article class="panel reveal">
-                        <div class="panel__media"><img src="assets/wayfound-crop.jpg" alt="Close-up of the Wayfound 3D campus map with a route drawn in green" loading="lazy"></div>
+                        <div class="panel__media" data-parallax><img src="assets/wayfound-crop.jpg" alt="Close-up of the Wayfound 3D campus map with a route drawn in green" loading="lazy"></div>
                         <div class="scrim scrim--heavy"></div>
                         <div class="panel__copy">
                             <p class="eyebrow">2026 · First in-person hackathon</p>
@@ -1320,7 +1601,7 @@ Latency: 41ms</pre></div></div>
                     </article>
 
                     <article class="panel panel--tall reveal" style="--d:1">
-                        <div class="panel__media art art--x26" aria-hidden="true">
+                        <div class="panel__media art art--x26" data-parallax aria-hidden="true">
                             <span class="x26__label">Terminal</span>
                             <span class="x26__big">X26<i class="cursor"></i></span>
                         </div>
@@ -1329,15 +1610,95 @@ Latency: 41ms</pre></div></div>
                             <p class="eyebrow">Nov 28, 2026 · TMU, Toronto</p>
                             <h3 class="h3">Terminal X26</h3>
                             <span class="panel__sub">by CANtutor</span>
-                            <p>One day, six hours to build and ship the best web app you can. Then dinner, prizes and the results at Connections. University and high school students, backed by YC founders.</p>
+                            <p>Six hours to build and ship the best web app you can, against university and high school teams, backed by YC founders. Our team built Conduit: talk to your phone and the team's laptops do the work.</p>
                             <dl class="facts">
                                 <div><dt>6 hrs</dt><dd>to build &amp; ship</dd></div>
                                 <div><dt>75</dt><dd>teams</dd></div>
                                 <div><dt>$10K</dt><dd>in prizes</dd></div>
                                 <div><dt>245 Church</dt><dd>TMU, Toronto</dd></div>
                             </dl>
+                            <div class="slide__links">
+                                <a class="link-arrow" href="#conduit">How Conduit works ↓</a>
+                                <a class="link-arrow" href="https://github.com/Aaru1801/TerminalX26" target="_blank" rel="noopener">Code ↗</a>
+                            </div>
                         </div>
                     </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Inside Conduit: the picture sticks while the steps scroll past -->
+        <section class="section" id="conduit">
+            <div class="wrap">
+                <div class="hacks__head">
+                    <div>
+                        <p class="eyebrow reveal">04 — Inside Conduit</p>
+                        <h2 class="h2" data-split>Your computers keep working <span class="hl">while you walk.</span></h2>
+                    </div>
+                    <p class="lede reveal" style="--d:1">What we built at Terminal X26, one step at a time. Scroll and watch the fleet.</p>
+                </div>
+
+                <div class="inside">
+                    <div class="inside__media" aria-hidden="true">
+                        <div class="fleet" id="fleet" data-step="0">
+                            <div class="fleet__top"><span>Conduit · fleet</span><span class="fleet__live"><i></i>5 online</span></div>
+
+                            <div class="fbox fleet__say">
+                                <span class="mic"></span>
+                                <p>"Build a landing page for Conduit."</p>
+                            </div>
+
+                            <div class="fbox fleet__mc">
+                                <div><b>MC</b>main computer</div>
+                                <span class="size">BT · big task</span>
+                            </div>
+
+                            <div class="fleet__subs">
+                                <div class="fbox sub sub--1"><b>Sub #1</b><span class="st"></span><i class="cpu"><i style="--w:10%"></i></i></div>
+                                <div class="fbox sub sub--2"><b>Sub #2</b><span class="st"></span><i class="cpu"><i style="--w:28%"></i></i></div>
+                                <div class="fbox sub sub--3"><b>Sub #3</b><span class="st"></span><i class="cpu"><i style="--w:16%"></i></i></div>
+                                <div class="fbox sub sub--4"><b>Sub #4</b><span class="st"></span><i class="cpu"><i style="--w:6%"></i></i></div>
+                            </div>
+
+                            <p class="fleet__route">BT → Sub #1. It is idle</p>
+
+                            <div class="fleet__logs">
+                                <span style="--i:0">sub1 › reading the task</span>
+                                <span style="--i:1">sub1 › writing index.html</span>
+                                <span style="--i:2">sub1 › writing styles.css</span>
+                                <span style="--i:3">sub1 › done, sending files to MC</span>
+                            </div>
+
+                            <div class="fbox fleet__out">
+                                <span class="bars"><i></i><i></i><i></i><i></i><i></i></span>
+                                <span>Reading the result aloud</span>
+                                <span class="file">landing-page · delivered ✓</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="inside__steps">
+                        <div class="step">
+                            <span class="step__num">01 — Say it</span>
+                            <h3 class="h3">Talk to your phone</h3>
+                            <p>Say a task out loud, like "Build a landing page." The phone sends it to the main computer through a secure tunnel, so it works from anywhere.</p>
+                        </div>
+                        <div class="step">
+                            <span class="step__num">02 — Size it</span>
+                            <h3 class="h3">The main computer sizes it</h3>
+                            <p>Every task is sized as small, medium or big. Big jobs go to the strongest laptop on the team, small ones take turns.</p>
+                        </div>
+                        <div class="step">
+                            <span class="step__num">03 — Route it</span>
+                            <h3 class="h3">It picks a laptop and says why</h3>
+                            <p>If that laptop is busy, the task spills to the next one, and Conduit tells you the reason. An AI coding agent does the work in a workspace folder while the logs stream back live.</p>
+                        </div>
+                        <div class="step">
+                            <span class="step__num">04 — Hear it</span>
+                            <h3 class="h3">Results come back out loud</h3>
+                            <p>Finished files are sent back and checked, and the phone reads the result aloud. On the Mac you can just ask voiceOS what the fleet is doing.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1346,10 +1707,10 @@ Latency: 41ms</pre></div></div>
         <section class="section section--alt" id="experience">
             <div class="wrap">
                 <div class="detail">
-                    <div class="detail__head reveal">
-                        <p class="eyebrow">04 — Experience</p>
-                        <h2 class="h2">What I've<br>been up to</h2>
-                        <p class="lede" style="margin-top:1.6rem">Clubs, competitions, hackathons and volunteering. The stuff that happens away from the keyboard.</p>
+                    <div class="detail__head">
+                        <p class="eyebrow reveal">05 — Experience</p>
+                        <h2 class="h2" data-split>What I've<br>been up to</h2>
+                        <p class="lede reveal" style="margin-top:1.6rem">Clubs, competitions, hackathons and volunteering. The stuff that happens away from the keyboard.</p>
                     </div>
 
                     <div>
@@ -1369,7 +1730,7 @@ Latency: 41ms</pre></div></div>
                                 <p class="exp__cat">Hackathon</p>
                                 <h3 class="exp__title">Participant · Terminal X26</h3>
                                 <p class="exp__org">CANtutor · Toronto Metropolitan University</p>
-                                <p class="exp__desc">A one-day, six-hour build sprint to ship a web app, with 75 teams of university and high school students competing for $10K in prizes.</p>
+                                <p class="exp__desc">A six-hour build sprint against 75 teams of university and high school students. Our team built Conduit, a voice-controlled way to send coding tasks from your phone to the team's laptops.</p>
                             </div>
                         </div>
 
@@ -1422,7 +1783,7 @@ Latency: 41ms</pre></div></div>
                     </div>
                     <div class="reveal" style="--d:1">
                         <h3>AI &amp; Hardware</h3>
-                        <ul><li>Local LLMs with Ollama</li><li>Hermes Agent CLI</li><li>Gemini API</li><li>Claude Code</li><li>Building PCs</li></ul>
+                        <ul><li>Local LLMs with Ollama</li><li>Hermes Agent CLI</li><li>Gemini API</li><li>voiceOS</li><li>Building PCs</li></ul>
                     </div>
                     <div class="reveal" style="--d:2">
                         <h3>Business</h3>
@@ -1441,8 +1802,8 @@ Latency: 41ms</pre></div></div>
             <div class="wrap">
                 <div class="contact">
                     <div class="reveal">
-                        <p class="eyebrow">05 — Contact</p>
-                        <h2 class="display" style="font-size:clamp(2.6rem, 7vw, 6.4rem)">Let's build<br><span class="hl">something.</span></h2>
+                        <p class="eyebrow">06 — Contact</p>
+                        <h2 class="display" data-split style="font-size:clamp(2.6rem, 7vw, 6.4rem)">Let's build<br><span class="hl">something.</span></h2>
                         <p class="body" style="margin-top:1.8rem">Always up for a coffee chat, a hackathon team, or talking about AI, games and student ventures. Email me, or scan the code to connect on LinkedIn.</p>
                         <a class="contact__email" href="mailto:aaravdhamija@gmail.com">aaravdhamija@gmail.com</a>
                         <div class="contact__links">
@@ -1476,6 +1837,39 @@ Latency: 41ms</pre></div></div>
 
     <script>
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // Landing intro: name types in, line loads, then the screen lifts away.
+        // Only plays on the first visit in a session so it doesn't get annoying.
+        const intro = document.getElementById('intro');
+        let introSeen = false;
+        try { introSeen = sessionStorage.getItem('introSeen') === '1'; } catch (e) {}
+
+        function showSite() { document.documentElement.classList.add('ready'); }
+
+        if (reduceMotion || introSeen || location.hash) {
+            intro.remove();
+            showSite();
+        } else {
+            const word = intro.querySelector('.intro__word');
+            word.innerHTML = [...word.textContent].map((ch, i) =>
+                ch === ' ' ? '<span class="sp"> </span>' : `<span style="--i:${i}">${ch}</span>`
+            ).join('');
+            document.documentElement.style.overflow = 'hidden';
+
+            let finished = false;
+            const finishIntro = () => {
+                if (finished) return;
+                finished = true;
+                intro.classList.add('is-done');
+                document.documentElement.style.overflow = '';
+                showSite();
+                try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
+                setTimeout(() => intro.remove(), 1100);
+            };
+
+            setTimeout(finishIntro, 1800);
+            intro.addEventListener('click', finishIntro);
+        }
 
         // Nav: goes solid after scrolling, hides when scrolling down
         const nav = document.getElementById('nav');
@@ -1529,6 +1923,32 @@ Latency: 41ms</pre></div></div>
         }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
 
         document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // Big headings: wrap every word so it can slide up out of a mask
+        document.querySelectorAll('[data-split]').forEach(el => {
+            const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+            const textNodes = [];
+            while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+            let n = 0;
+            textNodes.forEach(node => {
+                const frag = document.createDocumentFragment();
+                node.textContent.split(/(\s+)/).forEach(part => {
+                    if (!part) return;
+                    if (/^\s+$/.test(part)) { frag.append(' '); return; }
+                    const outer = document.createElement('span');
+                    const inner = document.createElement('span');
+                    outer.className = 'w';
+                    inner.textContent = part;
+                    inner.style.transitionDelay = `${n++ * 60}ms`;
+                    outer.append(inner);
+                    frag.append(outer);
+                });
+                node.replaceWith(frag);
+            });
+
+            revealObserver.observe(el);
+        });
 
         // Stat numbers roll up like an odometer
         document.querySelectorAll('.odo').forEach(el => {
@@ -1809,6 +2229,75 @@ Latency: 41ms</pre></div></div>
             buildField();
             drawContours();
         });
+
+        // Inside Conduit: whichever step is in the middle of the screen
+        // decides what the fleet picture shows
+        const fleet = document.getElementById('fleet');
+        const steps = [...document.querySelectorAll('.step')];
+
+        function setStep(n) {
+            fleet.dataset.step = n;
+            for (let i = 1; i <= steps.length; i++) fleet.classList.toggle('s' + i, i <= n);
+            steps.forEach((step, i) => step.classList.toggle('is-on', i + 1 === n));
+        }
+
+        const stepObserver = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) setStep(steps.indexOf(entry.target) + 1);
+            });
+        }, { rootMargin: '-48% 0px -42% 0px' });
+
+        steps.forEach(step => stepObserver.observe(step));
+
+        // Scroll animations: hero floats away, the projects box opens up,
+        // Build / Ship drift apart, and the hackathon pictures move slower than the page
+        const heroFg = document.getElementById('heroFg');
+        const driftWords = [...document.querySelectorAll('[data-drift]')];
+        const parallaxEls = [...document.querySelectorAll('[data-parallax]')];
+
+        function clamp(v, min, max) { return Math.min(max, Math.max(min, v)); }
+
+        // 0 when the element's top hits the bottom of the screen, 1 when its bottom leaves the top
+        function passed(el) {
+            const box = el.getBoundingClientRect();
+            return clamp((window.innerHeight - box.top) / (window.innerHeight + box.height), 0, 1);
+        }
+
+        function scrub() {
+            const vh = window.innerHeight;
+
+            const h = clamp(window.scrollY / hero.offsetHeight, 0, 1);
+            heroFg.style.transform = `translate3d(0, ${-h * 160}px, 0)`;
+            heroFg.style.opacity = Math.max(0, 1 - h * 1.4);
+            canvas.style.transform = `scale(${1 + h * 0.18})`;
+            canvas.style.opacity = 1 - h * 0.6;
+
+            const open = clamp((vh - rail.getBoundingClientRect().top) / vh, 0, 1);
+            const e = 1 - Math.pow(1 - open, 3);
+            rail.style.clipPath = e > 0.999 ? '' : `inset(${(1 - e) * 10}% ${(1 - e) * 8}% round ${(1 - e) * 20}px)`;
+
+            driftWords.forEach(word => {
+                const p = passed(word.parentElement);
+                word.style.transform = `translate3d(${(p - 0.5) * word.dataset.drift * 34}vw, 0, 0)`;
+            });
+
+            parallaxEls.forEach(el => {
+                const p = passed(el.parentElement);
+                el.style.setProperty('--py', `${(p - 0.5) * -80}px`);
+            });
+        }
+
+        if (!reduceMotion) {
+            let scrubbing = false;
+            window.addEventListener('scroll', () => {
+                if (!scrubbing) {
+                    scrubbing = true;
+                    requestAnimationFrame(() => { scrub(); scrubbing = false; });
+                }
+            }, { passive: true });
+            window.addEventListener('resize', scrub);
+            scrub();
+        }
     </script>
 </body>
 </html>
