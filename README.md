@@ -3,10 +3,13 @@
 
 ## What's on it
 
-- **Hero** with a moving topographic contour map (canvas + Perlin noise). Move your mouse over it.
+- **Landing intro** that plays once per visit, then lifts away.
+- **Hero** with a moving topographic contour map (canvas + Perlin noise). Move your mouse over it. It floats away as you scroll.
 - **About** and a few stats that roll up like an odometer.
-- **Work**: a swipeable gallery of my projects (Wayfound, Axion AI, ATLAS, Gearhead Bot, Climate Control, Mastermind, Tic-Tac-Toe).
+- **Work**: a swipeable gallery of my projects (Conduit, Wayfound, Axion AI, ATLAS, Gearhead Bot, Climate Control, Mastermind, Tic-Tac-Toe) that opens up as it scrolls in.
+- **Build / Ship**: two big words that drift apart while you scroll.
 - **Hackathons**: ONHacks 2026 and Terminal X26 by CANtutor.
+- **Inside Conduit**: a sticky picture of the fleet that changes as each step scrolls past.
 - **Experience** and **Skills**.
 - **Contact** with a QR code that goes to my LinkedIn.
 
