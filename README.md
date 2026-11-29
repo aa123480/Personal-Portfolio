@@ -4,7 +4,7 @@
 ## What's on it
 
 - **Landing intro** that plays once per visit, then lifts away.
-- **Hero** with a moving topographic contour map (canvas + Perlin noise). Move your mouse over it. It floats away as you scroll.
+- **Hero**: a 3D blue mountain range built with three.js. The terrain is generated with ridged Perlin noise, and the page pins while you scroll so the scroll flies the camera down a valley toward the big peak while night turns into a blue dawn. Text chapters and an altitude/heading readout change along the way. If WebGL isn't available it falls back to a flat SVG mountain scene.
 - **About** and a few stats that roll up like an odometer.
 - **Work**: a swipeable gallery of my projects (Conduit, Wayfound, Axion AI, ATLAS, Gearhead Bot, Climate Control, Mastermind, Tic-Tac-Toe) that opens up as it scrolls in.
 - **Build / Ship**: two big words that drift apart while you scroll.
@@ -15,7 +15,7 @@
 
 ## Built with
 
-Plain HTML, CSS and JavaScript. No frameworks or build step. Fonts are Inter Tight and JetBrains Mono from Google Fonts.
+Plain HTML, CSS and JavaScript, plus three.js (from cdnjs) for the mountains. No frameworks or build step. Fonts are Inter Tight and JetBrains Mono from Google Fonts.
 
 ## Run it
 
