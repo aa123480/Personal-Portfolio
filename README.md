@@ -13,6 +13,10 @@
 
 There's a QR button in the bottom corner of every page. Tap it (or press Q) and my LinkedIn QR code fills the screen, so I can show it to someone without scrolling to the bottom. A link ending in `#qr` opens it straight away.
 
+## Music
+
+"Mention Me" (Rema x Drake, unreleased) plays from SoundCloud through their embed player, so the song itself isn't stored in this repo. Browsers don't allow sound until you interact with a page, so it starts on your first tap, click or key press and loops 0:05 to 0:50. The sound button next to the QR button turns it off, and the site remembers that.
+
 ## Built with
 
 HTML, CSS and JavaScript, plus three.js for the mountains. No frameworks or build step.

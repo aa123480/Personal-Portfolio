@@ -233,8 +233,8 @@
             color: var(--ink_dim);
         }
 
-        /* QR button: always in the corner so the code is one tap away */
-        .qr-fab {
+        /* Bottom corner: sound toggle + QR button, always one tap away */
+        .dock {
             position: fixed;
             right: 20px;
             bottom: 20px;
@@ -242,20 +242,49 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            padding: 12px 18px 12px 14px;
+            transition: opacity .2s;
+        }
+
+        .qr-is-open .dock { opacity: 0; pointer-events: none; }
+
+        .qr-fab, .sound {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            height: 46px;
             border-radius: 999px;
-            background: var(--ink);
-            color: var(--bg);
             font-size: .78rem;
             font-weight: 500;
             letter-spacing: .08em;
             box-shadow: 0 10px 30px rgba(0, 0, 0, .45);
-            transition: transform .2s var(--ease), opacity .2s;
+            transition: transform .2s var(--ease), background .2s;
         }
 
-        .qr-fab:hover { transform: translateY(-2px); }
+        .qr-fab { padding: 0 18px 0 14px; background: var(--ink); color: var(--bg); }
+        .qr-fab:hover, .sound:hover { transform: translateY(-2px); }
         .qr-fab svg { width: 18px; height: 18px; }
-        .qr-is-open .qr-fab { opacity: 0; pointer-events: none; }
+
+        .sound {
+            padding: 0 16px 0 15px;
+            border: 1px solid rgba(255, 255, 255, .25);
+            background: rgba(8, 12, 20, .7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: var(--ink);
+        }
+
+        .sound__bars { display: flex; align-items: flex-end; gap: 2px; height: 14px; }
+        .sound__bars i { width: 2px; height: 25%; background: currentColor; }
+        .sound.is-on .sound__bars i { animation: eq .9s ease-in-out infinite; }
+        .sound.is-on .sound__bars i:nth-child(2) { animation-delay: .2s; }
+        .sound.is-on .sound__bars i:nth-child(3) { animation-delay: .4s; }
+        .sound.is-on .sound__bars i:nth-child(4) { animation-delay: .1s; }
+        .sound.is-on { color: var(--light_blue); }
+
+        @keyframes eq { 50% { height: 100%; } }
+
+        /* the SoundCloud player is there but tiny and invisible; the song plays from SoundCloud */
+        .sc { position: fixed; left: 0; bottom: 0; width: 2px; height: 2px; border: 0; opacity: .01; pointer-events: none; }
 
         .qr-sheet {
             position: fixed;
@@ -661,8 +690,9 @@
             .wf-step { min-height: 46vh; }
             .peek { display: none; }
             .footer__word { white-space: normal; }
-            .qr-fab span { display: none; }
-            .qr-fab { padding: 14px; }
+            .qr-fab span, .sound__label { display: none; }
+            .qr-fab { width: 46px; padding: 0; justify-content: center; }
+            .sound { width: 46px; padding: 0; justify-content: center; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -703,11 +733,17 @@
         </div>
     </div>
 
-    <!-- QR code, one tap from anywhere (or press Q) -->
-    <button class="qr-fab" id="qrOpen" type="button" aria-haspopup="dialog" aria-controls="qrSheet">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/></svg>
-        <span>My QR</span>
-    </button>
+    <!-- Sound toggle and QR code, one tap from anywhere (or press Q for the QR) -->
+    <div class="dock">
+        <button class="sound" id="soundBtn" type="button" aria-pressed="false" aria-label="Turn music on">
+            <span class="sound__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="sound__label">Sound off</span>
+        </button>
+        <button class="qr-fab" id="qrOpen" type="button" aria-haspopup="dialog" aria-controls="qrSheet">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/></svg>
+            <span>My QR</span>
+        </button>
+    </div>
 
     <div class="qr-sheet" id="qrSheet" role="dialog" aria-modal="true" aria-label="My LinkedIn QR code" aria-hidden="true">
         <button class="qr-sheet__close" id="qrClose" type="button" aria-label="Close">×</button>
@@ -1047,6 +1083,7 @@
         <div class="footer__word" aria-hidden="true">Aarav Dhamija</div>
         <div class="footer__row">
             <span>© 2026 Aarav Dhamija · Oakville, Ontario</span>
+            <a href="https://soundcloud.com/lucky-peters-petzy/mention-me-tunezjam-com" target="_blank" rel="noopener">Music: Mention Me (Rema x Drake, unreleased) on SoundCloud ↗</a>
             <a href="#top">Back to top ↑</a>
         </div>
     </footer>
@@ -1128,6 +1165,105 @@
         });
 
         if (location.hash === '#qr') setQr(true);
+
+        // Music: "Mention Me", played from SoundCloud so the song isn't hosted here.
+        // Browsers only allow sound after you tap or click, so it starts on your
+        // first one. It loops 0:05 to 0:50 and fades in and out at the edges.
+        const TRACK = 'https://soundcloud.com/lucky-peters-petzy/mention-me-tunezjam-com';
+        const CLIP_START = 5000, CLIP_END = 50000, FADE = 1500, VOLUME = 55;
+        const soundBtn = document.getElementById('soundBtn');
+        const soundLabel = soundBtn.querySelector('.sound__label');
+        let widget = null, widgetReady = false, wantMusic = false, playing = false, blockedTimer = null, resumeOnShow = false;
+        let musicOff = false;
+        try { musicOff = localStorage.getItem('music') === 'off'; } catch (e) {}
+
+        function updateSoundBtn(text) {
+            soundBtn.classList.toggle('is-on', playing);
+            soundBtn.setAttribute('aria-pressed', playing);
+            soundBtn.setAttribute('aria-label', playing ? 'Turn music off' : 'Turn music on');
+            soundLabel.textContent = text || (playing ? 'Mention Me' : 'Sound off');
+        }
+
+        // keep it inside 0:05 to 0:50, with the volume fading near both ends
+        function keepInClip(pos) {
+            if (pos < CLIP_START - 300 || pos >= CLIP_END) {
+                widget.setVolume(0);
+                widget.seekTo(CLIP_START);
+                return;
+            }
+            const v = Math.min(1, (pos - CLIP_START) / FADE, (CLIP_END - pos) / FADE);
+            widget.setVolume(Math.round(Math.max(0, v) * VOLUME));
+        }
+
+        function loadMusic() {
+            if (loadMusic.started) return;
+            loadMusic.started = true;
+
+            const iframe = document.createElement('iframe');
+            iframe.className = 'sc';
+            iframe.title = 'Background music';
+            iframe.allow = 'autoplay';
+            iframe.tabIndex = -1;
+            iframe.setAttribute('aria-hidden', 'true');
+            iframe.src = 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(TRACK) +
+                '&auto_play=false&visual=false&show_artwork=false&show_comments=false&show_user=false&sharing=false&buying=false&download=false';
+            document.body.appendChild(iframe);
+
+            const api = document.createElement('script');
+            api.src = 'https://w.soundcloud.com/player/api.js';
+            api.onload = () => {
+                widget = SC.Widget(iframe);
+                const E = SC.Widget.Events;
+                widget.bind(E.READY, () => {
+                    widgetReady = true;
+                    widget.setVolume(0);
+                    if (wantMusic) startMusic();
+                });
+                widget.bind(E.PLAY, () => { playing = true; clearTimeout(blockedTimer); updateSoundBtn(); });
+                widget.bind(E.PAUSE, () => { playing = false; updateSoundBtn(); });
+                widget.bind(E.FINISH, () => { widget.seekTo(CLIP_START); widget.play(); });
+                widget.bind(E.PLAY_PROGRESS, e => keepInClip(e.currentPosition));
+            };
+            document.head.appendChild(api);
+        }
+
+        function startMusic() {
+            wantMusic = true;
+            if (!widgetReady) { loadMusic(); return; }
+            widget.play();
+            // if the browser still blocks it, say so instead of looking broken
+            clearTimeout(blockedTimer);
+            blockedTimer = setTimeout(() => { if (!playing) updateSoundBtn('Tap for sound'); }, 3000);
+        }
+
+        function stopMusic() {
+            wantMusic = false;
+            if (widget) widget.pause();
+        }
+
+        soundBtn.addEventListener('click', () => {
+            const turnOn = !playing && !(wantMusic && !widgetReady);
+            if (turnOn) startMusic(); else stopMusic();
+            try { localStorage.setItem('music', turnOn ? 'on' : 'off'); } catch (e) {}
+        });
+
+        // the first tap, click or key press anywhere starts the music (unless you've muted it before)
+        function firstTouch(e) {
+            if (soundBtn.contains(e.target)) return;
+            ['pointerdown', 'keydown', 'touchend'].forEach(t => window.removeEventListener(t, firstTouch, true));
+            if (!musicOff) startMusic();
+        }
+        ['pointerdown', 'keydown', 'touchend'].forEach(t => window.addEventListener(t, firstTouch, true));
+
+        // load the player a moment after the page, so it doesn't slow the first paint
+        window.addEventListener('load', () => setTimeout(loadMusic, 1200));
+
+        // pause when you switch tabs, pick back up when you come back
+        document.addEventListener('visibilitychange', () => {
+            if (!widget) return;
+            if (document.hidden && playing) { resumeOnShow = true; widget.pause(); }
+            else if (!document.hidden && resumeOnShow) { resumeOnShow = false; widget.play(); }
+        });
 
         // Fade things in as they come on screen
         const revealObserver = new IntersectionObserver(entries => {
