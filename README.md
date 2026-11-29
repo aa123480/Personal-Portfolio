@@ -17,7 +17,7 @@ There's a QR button in the bottom corner of every page. Tap it (or press Q) and 
 
 ## Music
 
-Audio: ["Mention Me" (Rema x Drake)](https://soundcloud.com/lucky-peters-petzy/mention-me-tunezjam-com), uploaded by Peters on SoundCloud. It plays through SoundCloud's embed player, so the song itself isn't stored in this repo. It tries to start as soon as the page opens. Most browsers block sound until you've interacted with a page, so if that happens it starts on your first tap, click or key press. It plays from 0:05 to the end, then loops. The sound button next to the QR button turns it off, and the site remembers that.
+Audio: ["Mention Me" (Rema x Drake)](https://soundcloud.com/lucky-peters-petzy/mention-me-tunezjam-com), uploaded by Peters on SoundCloud. It plays through SoundCloud's embed player, so the song itself isn't stored in this repo. Browsers block sound until you've interacted with a page, so the site opens with a "Tap to enter" screen once per visit. That tap starts the song. It's skipped for links ending in `#qr` and for anyone who has turned the music off. It plays from 0:05 to the end, then loops. The sound button next to the QR button turns it off, and the site remembers that.
 
 ## Built with
 

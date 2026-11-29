@@ -445,9 +445,70 @@
         }
 
         /* hero text slides in once on load */
-        .js .rise { opacity: 0; transform: translateY(20px); animation: rise .8s var(--ease) forwards; animation-delay: calc(var(--d, 0) * 90ms + 80ms); }
+        .js .rise { opacity: 0; transform: translateY(20px); }
+        .js.ready .rise { animation: rise .8s var(--ease) forwards; animation-delay: calc(var(--d, 0) * 90ms + 80ms); }
 
         @keyframes rise { to { opacity: 1; transform: none; } }
+
+        /* Tap to enter: the tap is what lets the browser play the music right away */
+        .enter { display: none; }
+
+        .js .enter {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: grid;
+            place-items: center;
+            align-content: center;
+            gap: 34px;
+            padding: 24px;
+            text-align: center;
+            background: radial-gradient(70% 60% at 50% 45%, rgba(10, 26, 51, .55), rgba(3, 7, 15, .92));
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            cursor: pointer;
+            transition: opacity .7s var(--ease), visibility .7s;
+        }
+
+        .enter.is-gone { opacity: 0; visibility: hidden; pointer-events: none; }
+
+        .enter__name {
+            font-size: clamp(1.4rem, 3.6vw, 2.8rem);
+            font-weight: 300;
+            letter-spacing: .45em;
+            padding-left: .45em;
+            text-transform: uppercase;
+        }
+
+        .enter__btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 30px;
+            border: 1px solid rgba(255, 255, 255, .35);
+            border-radius: 999px;
+            font-size: .78rem;
+            font-weight: 500;
+            letter-spacing: .24em;
+            text-transform: uppercase;
+            transition: background .3s, color .3s;
+        }
+
+        .enter__btn::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: 999px;
+            border: 1px solid var(--light_blue);
+            animation: ping 2s var(--ease) infinite;
+        }
+
+        .enter:hover .enter__btn { background: var(--ink); color: var(--bg); }
+
+        @keyframes ping { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(1.35, 1.6); opacity: 0; } }
+
+        .enter__note { font-size: .8rem; color: var(--ink_dim); letter-spacing: .06em; }
 
         /* Sections */
         .section { padding: clamp(80px, 12vh, 160px) var(--gutter); }
@@ -874,6 +935,16 @@
     <!-- the music player loads first so the song can start as early as possible -->
     <iframe class="sc" id="scPlayer" title="Background music" allow="autoplay" tabindex="-1" aria-hidden="true"
         src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Flucky-peters-petzy%2Fmention-me-tunezjam-com&auto_play=false&visual=false&show_artwork=false&show_comments=false&show_user=false&sharing=false&buying=false&download=false"></iframe>
+
+    <!-- Tap to enter (once per visit). Skipped for #qr links and if you've muted the music. -->
+    <div class="enter" id="enter" role="button" tabindex="0" aria-label="Enter the site with sound">
+        <p class="enter__name">Aarav Dhamija</p>
+        <span class="enter__btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+            Tap to enter
+        </span>
+        <p class="enter__note">Sound on</p>
+    </div>
 
     <nav class="nav" id="nav" aria-label="Main">
         <div class="nav__side">
@@ -1401,6 +1472,33 @@
             startMusic();
         }
         nudgeEvents.forEach(t => window.addEventListener(t, nudgeMusic, { capture: true, passive: true }));
+
+        // Tap to enter. The tap counts as permission, so the song starts straight away.
+        const enterScreen = document.getElementById('enter');
+        let entered = false;
+        try { entered = sessionStorage.getItem('entered') === '1'; } catch (e) {}
+
+        function showSite() { document.documentElement.classList.add('ready'); }
+
+        function enterSite(e) {
+            if (e && e.type === 'keydown' && !['Enter', ' '].includes(e.key)) return;
+            startMusic();
+            enterScreen.classList.add('is-gone');
+            document.documentElement.style.overflow = '';
+            showSite();
+            try { sessionStorage.setItem('entered', '1'); } catch (err) {}
+            setTimeout(() => enterScreen.remove(), 800);
+        }
+
+        if (entered || musicOff || location.hash) {
+            enterScreen.remove();
+            showSite();
+        } else {
+            document.documentElement.style.overflow = 'hidden';
+            enterScreen.addEventListener('click', enterSite);
+            enterScreen.addEventListener('keydown', enterSite);
+            enterScreen.focus();
+        }
 
         // pause when you switch tabs, pick back up when you come back
         document.addEventListener('visibilitychange', () => {
