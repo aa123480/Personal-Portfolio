@@ -283,6 +283,21 @@
 
         @keyframes eq { 50% { height: 100%; } }
 
+        /* credit for the song, shown while it plays */
+        .sound-credit {
+            font-size: .74rem;
+            color: #b4c0cc;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: rgba(8, 12, 20, .6);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .3s, color .2s;
+        }
+
+        .dock.is-playing .sound-credit { opacity: 1; pointer-events: auto; }
+        .sound-credit:hover { color: var(--ink); }
+
         /* the SoundCloud player is there but tiny and invisible; the song plays from SoundCloud */
         .sc { position: fixed; left: 0; bottom: 0; width: 2px; height: 2px; border: 0; opacity: .01; pointer-events: none; }
 
@@ -483,43 +498,26 @@
         .odo__strip { display: block; transition: transform 1.2s var(--ease); }
         .odo__strip span { display: block; height: 1em; line-height: 1; }
 
-        /* Wayfound: the screenshot sticks while the steps scroll past */
-        .wf { display: grid; grid-template-columns: 1fr; gap: clamp(24px, 4vw, 64px); }
+        /* Goals (in About) */
+        .goals { margin-top: clamp(56px, 8vh, 110px); }
+        .goals ul { border-top: 1px solid var(--line); }
+        .goals li { display: grid; grid-template-columns: 1fr; gap: 6px; padding: 22px 0; border-bottom: 1px solid var(--line); font-size: clamp(1.4rem, 2.6vw, 2.2rem); font-weight: 300; line-height: 1.2; }
+        .goals li span { font-size: .72rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--light_blue); }
 
-        .wf__media {
-            position: sticky;
-            top: calc(var(--nav_h) + 8px);
-            z-index: 2;
-            align-self: start;
-            aspect-ratio: 16 / 10;
-            overflow: hidden;
-            border: 1px solid var(--line);
-            background: #0b1016;
-        }
+        /* Featured project: text on one side, screenshots that cycle on the other */
+        .feature { display: grid; grid-template-columns: 1fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
+        .feature__text .lede { margin-top: 1.2rem; }
+        .feature__facts { margin-top: 2rem; border-top: 1px solid var(--line); }
+        .feature__facts li { display: grid; grid-template-columns: 92px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: .98rem; }
+        .feature__facts span { padding-top: .25em; font-size: .7rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--light_blue); }
 
-        .shot { position: absolute; inset: 0; opacity: 0; transition: opacity .45s var(--ease); }
-        .shot.is-on { opacity: 1; }
-        .shot img { width: 100%; height: 100%; object-fit: cover; }
-
-        .shot--phone { background: radial-gradient(60% 60% at 50% 40%, #12324a, #0b1016 70%); }
-        .shot--phone img { position: absolute; top: 4%; left: 50%; width: auto; height: 92%; transform: translateX(-50%); border-radius: 22px; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); }
-
-        .wf__steps { display: flex; flex-direction: column; }
-
-        .wf-step {
-            min-height: 52vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 2rem 0;
-            border-top: 1px solid var(--line);
-            opacity: .35;
-            transition: opacity .4s var(--ease);
-        }
-
-        .wf-step.is-on { opacity: 1; }
-        .wf-step__num { font-size: .72rem; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: var(--light_blue); margin-bottom: .9rem; }
-        .wf-step p { margin-top: .9rem; max-width: 46ch; color: var(--ink_dim); font-size: 1rem; }
+        .slides__frame { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--line); background: #0b1016; }
+        .slides__frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s var(--ease); }
+        .slides__frame img.is-on { opacity: 1; }
+        .slides__bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 14px; font-size: .9rem; color: var(--ink_dim); }
+        .slides__dots { display: flex; gap: 8px; flex-shrink: 0; }
+        .slides__dots button { width: 10px; height: 10px; border-radius: 5px; background: rgba(255, 255, 255, .25); transition: background .3s, width .3s var(--ease); }
+        .slides__dots button.is-on { width: 26px; background: var(--ink); }
 
         /* Other projects */
         .projects { border-top: 1px solid var(--line); }
@@ -666,10 +664,12 @@
             .qr { justify-self: end; }
         }
 
+        @media (min-width: 760px) {
+            .goals li { grid-template-columns: 220px 1fr; align-items: baseline; }
+        }
+
         @media (min-width: 1000px) {
-            .wf { grid-template-columns: 1.35fr .65fr; align-items: start; }
-            .wf__media { top: calc(var(--nav_h) + 5vh); }
-            .wf-step { min-height: 62vh; }
+            .feature { grid-template-columns: .8fr 1.2fr; }
         }
 
         @media (min-width: 1100px) {
@@ -686,9 +686,9 @@
             .ascent__skip { top: calc(var(--nav_h) + 10px); bottom: auto; }
             .stats { grid-template-columns: 1fr 1fr; }
             .stat:last-child { grid-column: span 2; }
-            .wf__media { top: calc(var(--nav_h) + 6px); }
-            .wf-step { min-height: 46vh; }
             .peek { display: none; }
+            .sound-credit { display: none; }
+            .slides__bar { flex-direction: column; align-items: flex-start; }
             .footer__word { white-space: normal; }
             .qr-fab span, .sound__label { display: none; }
             .qr-fab { width: 46px; padding: 0; justify-content: center; }
@@ -705,9 +705,9 @@
 
     <nav class="nav" id="nav" aria-label="Main">
         <div class="nav__side">
-            <a class="nav__link" href="#wayfound">Wayfound</a>
-            <a class="nav__link" href="#projects">Projects</a>
             <a class="nav__link" href="#about">About</a>
+            <a class="nav__link" href="#featured">Projects</a>
+            <a class="nav__link" href="#experience">Experience</a>
         </div>
         <a class="brand" href="#top" aria-label="Aarav Dhamija, back to top"><span class="brand__full">Aarav Dhamija</span><span class="brand__short">AD.</span></a>
         <div class="nav__side nav__side--r">
@@ -721,10 +721,10 @@
 
     <div class="menu" id="menu" aria-hidden="true">
         <ul class="menu__list">
-            <li><a href="#wayfound" style="--i:0">Wayfound</a></li>
-            <li><a href="#projects" style="--i:1">Projects</a></li>
+            <li><a href="#about" style="--i:0">About</a></li>
+            <li><a href="#featured" style="--i:1">Projects</a></li>
             <li><a href="#hacks" style="--i:2">Hackathons</a></li>
-            <li><a href="#about" style="--i:3">About</a></li>
+            <li><a href="#experience" style="--i:3">Experience</a></li>
             <li><a href="#contact" style="--i:4">Contact</a></li>
         </ul>
         <div class="menu__foot">
@@ -734,7 +734,8 @@
     </div>
 
     <!-- Sound toggle and QR code, one tap from anywhere (or press Q for the QR) -->
-    <div class="dock">
+    <div class="dock" id="dock">
+        <a class="sound-credit" href="https://soundcloud.com/lucky-peters-petzy/mention-me-tunezjam-com" target="_blank" rel="noopener">Audio from SoundCloud ↗</a>
         <button class="sound" id="soundBtn" type="button" aria-pressed="false" aria-label="Turn music on">
             <span class="sound__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
             <span class="sound__label">Sound off</span>
@@ -782,7 +783,7 @@
                         <h1 class="display hero__title rise" style="--d:1">Aarav<br><span class="hl">Dhamija</span></h1>
                         <p class="hero__copy rise" style="--d:2">I build things I actually want to use.</p>
                         <div class="hero__cta rise" style="--d:3">
-                            <a class="btn btn--solid" href="#wayfound">See Wayfound</a>
+                            <a class="btn btn--solid" href="#about">About me</a>
                             <button class="btn btn--ghost" type="button" data-qr>Show my QR</button>
                         </div>
                     </div>
@@ -802,7 +803,7 @@
                     </div>
                 </div>
 
-                <a class="ascent__skip" id="ascentSkip" href="#wayfound">Skip ahead ↓</a>
+                <a class="ascent__skip" id="ascentSkip" href="#about">Skip ahead ↓</a>
                 <span class="scroll-cue" id="scrollCue" aria-hidden="true">Scroll<i></i></span>
             </div>
         </header>
@@ -818,7 +819,7 @@
                     <div class="body reveal" style="--d:1">
                         <p>Games got me into code. Now I mostly build tools: a campus router, an AI assistant that runs on my own PC, a Slack bot for hackathon teams, and a few Pygame games.</p>
                         <p>At school I'm <strong>Senior VP of the Engineering Club</strong>, I'm on the business side of the robotics team, and I compete in DECA in finance and marketing.</p>
-                        <p>I've volunteered 140+ hours, packing meals and teaching beginners Python. After high school, the plan is engineering.</p>
+                        <p>I've volunteered 140+ hours, packing meals and teaching beginners Python.</p>
                     </div>
                 </div>
 
@@ -836,64 +837,50 @@
                         <p class="stat__label"><span class="sr-label">2 </span>hackathons this year</p>
                     </div>
                 </div>
+
+                <div class="goals">
+                    <p class="eyebrow reveal">What I'm aiming for</p>
+                    <ul>
+                        <li class="reveal"><span>Next</span>Win a hackathon.</li>
+                        <li class="reveal" style="--d:1"><span>After high school</span>Study engineering at university.</li>
+                    </ul>
+                </div>
             </div>
         </section>
 
-        <!-- Wayfound -->
-        <section class="section section--alt" id="wayfound">
-            <div class="wrap">
-                <div class="head">
-                    <div class="reveal">
-                        <p class="eyebrow">The one I'm proudest of</p>
-                        <h2 class="h2">Wayfound</h2>
-                    </div>
-                    <div class="reveal" style="--d:1">
-                        <p class="lede">A step-free campus router for U of T. You pick a room and it finds a route with no stairs, right up to a door you can actually get through. Two of us built it at ONHacks 2026. I found the map data and built the interface.</p>
-                        <div class="links">
-                            <a class="link" href="https://aaru1801.github.io/wayfound/" target="_blank" rel="noopener">Try it ↗</a>
-                            <a class="link" href="https://github.com/Aaru1801/wayfound" target="_blank" rel="noopener">Code ↗</a>
-                        </div>
+        <!-- Featured project.
+             To feature a different project, change the text, links and
+             screenshots in this one block. Nothing else needs to change. -->
+        <section class="section section--alt" id="featured">
+            <div class="wrap feature">
+                <div class="feature__text reveal">
+                    <p class="eyebrow">Featured project</p>
+                    <h2 class="h2">Wayfound</h2>
+                    <p class="lede">A step-free campus router for U of T. Pick a room and it finds a route with no stairs, right up to a door you can actually get through.</p>
+                    <ul class="feature__facts">
+                        <li><span>Built</span>At ONHacks 2026, with one teammate</li>
+                        <li><span>My part</span>Found the map data and built the interface</li>
+                        <li><span>Data</span>3,667 buildings, 12,961 path segments, 346 entrances</li>
+                        <li><span>Next</span>A campus switcher for Waterloo and McMaster</li>
+                    </ul>
+                    <div class="links">
+                        <a class="link" href="https://aaru1801.github.io/wayfound/" target="_blank" rel="noopener">Try it ↗</a>
+                        <a class="link" href="https://github.com/Aaru1801/wayfound" target="_blank" rel="noopener">Code ↗</a>
                     </div>
                 </div>
 
-                <div class="wf">
-                    <div class="wf__media">
-                        <div class="shot is-on"><img src="assets/wayfound.jpg" alt="Wayfound showing a step-free route from Polish Combatants' Hall to Hart House"></div>
-                        <div class="shot"><img src="assets/wayfound-door.jpg" alt="Wayfound's door details for the accessible entrance at Hart House" loading="lazy"></div>
-                        <div class="shot"><img src="assets/wayfound-floor.jpg" alt="Wayfound routing to room MS 2158 and showing it's on floor 2" loading="lazy"></div>
-                        <div class="shot"><img src="assets/wayfound-audit.jpg" alt="Wayfound's access audit ranking which stairs to fix first" loading="lazy"></div>
-                        <div class="shot shot--phone"><img src="assets/wayfound-phone.jpg" alt="Wayfound running on a phone" loading="lazy"></div>
+                <figure class="slides reveal" style="--d:1" id="slides">
+                    <div class="slides__frame">
+                        <img class="is-on" src="assets/wayfound.jpg" alt="Wayfound showing a step-free route from Polish Combatants' Hall to Hart House" data-caption="Step-free route to Hart House, only 19 m longer than walking">
+                        <img src="assets/wayfound-door.jpg" alt="Wayfound's door details for the accessible entrance at Hart House" data-caption="Which door is step-free, and how to find it" loading="lazy">
+                        <img src="assets/wayfound-floor.jpg" alt="Wayfound routing to room MS 2158 and showing it's on floor 2" data-caption="MS 2158: the right entrance, then floor 2" loading="lazy">
+                        <img src="assets/wayfound-audit.jpg" alt="Wayfound's access audit ranking which stairs to fix first" data-caption="Access audit: which stairs the campus should fix first" loading="lazy">
                     </div>
-
-                    <div class="wf__steps">
-                        <div class="wf-step is-on">
-                            <span class="wf-step__num">Step 1</span>
-                            <h3 class="h3">Pick a room</h3>
-                            <p>Type a building or a room like BA 1130. It routes along real mapped paths and gives you three options: walking, fewer stairs, or no stairs. From Polish Combatants' Hall to Hart House, step-free is only 19 m longer.</p>
-                        </div>
-                        <div class="wf-step">
-                            <span class="wf-step__num">Step 2</span>
-                            <h3 class="h3">Find the right door</h3>
-                            <p>Not every entrance is step-free, so it tells you which one is and how to find it. Hart House: "A powered door is located at the bottom of a ramp along the south side." That comes from 346 entrance descriptions on U of T's campus map, each sorted into step-free, stairs or unclear.</p>
-                        </div>
-                        <div class="wf-step">
-                            <span class="wf-step__num">Step 3</span>
-                            <h3 class="h3">Get to the room</h3>
-                            <p>Ask for MS 2158 and it picks the right entrance to Medical Sciences, then tells you the room is on floor 2. It reads the floor straight from the room number.</p>
-                        </div>
-                        <div class="wf-step">
-                            <span class="wf-step__num">Step 4</span>
-                            <h3 class="h3">Show what to fix</h3>
-                            <p>The access audit runs 5,253 trips across campus. The step-free route was longer on 47% of them. Then it ranks which stairs to fix first. Fixing the ones near Hart House would save 22.9 km over 802 trips.</p>
-                        </div>
-                        <div class="wf-step">
-                            <span class="wf-step__num">How I built it</span>
-                            <h3 class="h3">Open data, one file</h3>
-                            <p>I found the map data, all of it open: 3,667 building shapes from the City of Toronto, 12,961 path segments and 210 stairways from OpenStreetMap, and the door descriptions from U of T. Then I built the interface on top. The whole campus ships in one file, so nothing loads while you walk.</p>
-                            <p>Next: a campus switcher. Waterloo and McMaster are already in the data, the interface just can't show them yet.</p>
-                        </div>
-                    </div>
-                </div>
+                    <figcaption class="slides__bar">
+                        <span id="slidesCaption">Step-free route to Hart House, only 19 m longer than walking</span>
+                        <span class="slides__dots" id="slidesDots"></span>
+                    </figcaption>
+                </figure>
             </div>
         </section>
 
@@ -902,12 +889,20 @@
             <div class="wrap">
                 <div class="head">
                     <div class="reveal">
-                        <p class="eyebrow">Projects</p>
-                        <h2 class="h2">Everything <span class="hl">else.</span></h2>
+                        <p class="eyebrow">All projects</p>
+                        <h2 class="h2">Everything I've <span class="hl">built.</span></h2>
                     </div>
                 </div>
 
                 <ul class="projects">
+                    <li class="proj reveal" data-img="assets/wayfound.jpg">
+                        <div><h3 class="proj__name">Wayfound</h3><span class="proj__kind">ONHacks 2026</span></div>
+                        <p class="proj__desc">A step-free campus router for U of T. Two of us built it. I found the map data and built the interface.</p>
+                        <div class="proj__links">
+                            <a class="link" href="https://aaru1801.github.io/wayfound/" target="_blank" rel="noopener">Try it ↗</a>
+                            <a class="link" href="https://github.com/Aaru1801/wayfound" target="_blank" rel="noopener">Code ↗</a>
+                        </div>
+                    </li>
                     <li class="proj reveal">
                         <div><h3 class="proj__name">Conduit</h3><span class="proj__kind">Terminal X26, Nov 2026</span></div>
                         <p class="proj__desc">Say a coding task into your phone. The main computer sends it to whichever teammate's laptop is free, that laptop does the work and streams its logs back, and the phone reads out the result. Built in six hours. I worked on the voice side and the interface, and my laptop was one of the workers.</p>
@@ -969,7 +964,7 @@
                             <p class="eyebrow">ONHacks · 2026</p>
                             <h3 class="h3">My first in-person hackathon</h3>
                             <p>Two of us built Wayfound, a step-free router for U of T. I found the map data and built the interface.</p>
-                            <div class="links"><a class="link" href="#wayfound">How it works ↑</a></div>
+                            <div class="links"><a class="link" href="https://aaru1801.github.io/wayfound/" target="_blank" rel="noopener">Try Wayfound ↗</a></div>
                         </div>
                     </article>
 
@@ -1083,7 +1078,7 @@
         <div class="footer__word" aria-hidden="true">Aarav Dhamija</div>
         <div class="footer__row">
             <span>© 2026 Aarav Dhamija · Oakville, Ontario</span>
-            <a href="https://soundcloud.com/lucky-peters-petzy/mention-me-tunezjam-com" target="_blank" rel="noopener">Music: Mention Me (Rema x Drake, unreleased) on SoundCloud ↗</a>
+            <a href="https://soundcloud.com/lucky-peters-petzy/mention-me-tunezjam-com" target="_blank" rel="noopener">Audio: "Mention Me" (Rema x Drake), uploaded by Peters on SoundCloud ↗</a>
             <a href="#top">Back to top ↑</a>
         </div>
     </footer>
@@ -1179,6 +1174,7 @@
 
         function updateSoundBtn(text) {
             soundBtn.classList.toggle('is-on', playing);
+            document.getElementById('dock').classList.toggle('is-playing', playing);
             soundBtn.setAttribute('aria-pressed', playing);
             soundBtn.setAttribute('aria-label', playing ? 'Turn music off' : 'Turn music on');
             soundLabel.textContent = text || (playing ? 'Mention Me' : 'Sound off');
@@ -1299,20 +1295,38 @@
 
         document.querySelectorAll('.odo').forEach(el => odoObserver.observe(el));
 
-        // Wayfound: whichever step is in the middle of the screen picks the screenshot
-        const shots = [...document.querySelectorAll('.shot')];
-        const wfSteps = [...document.querySelectorAll('.wf-step')];
+        // Featured project screenshots: they change every few seconds, or you pick one with the dots
+        const slideImgs = [...document.querySelectorAll('#slides .slides__frame img')];
+        const slideCaption = document.getElementById('slidesCaption');
+        const slideDots = document.getElementById('slidesDots');
+        let slideAt = 0, slideTimer = null, slidesVisible = false;
 
-        const stepObserver = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (!entry.isIntersecting) return;
-                const n = wfSteps.indexOf(entry.target);
-                wfSteps.forEach((s, i) => s.classList.toggle('is-on', i === n));
-                shots.forEach((s, i) => s.classList.toggle('is-on', i === n));
-            });
-        }, { rootMargin: '-45% 0px -45% 0px' });
+        function showSlide(i) {
+            slideAt = (i + slideImgs.length) % slideImgs.length;
+            slideImgs.forEach((img, n) => img.classList.toggle('is-on', n === slideAt));
+            [...slideDots.children].forEach((dot, n) => dot.classList.toggle('is-on', n === slideAt));
+            slideCaption.textContent = slideImgs[slideAt].dataset.caption;
+        }
 
-        wfSteps.forEach(step => stepObserver.observe(step));
+        function restartSlides() {
+            clearInterval(slideTimer);
+            if (!reduceMotion && slidesVisible) slideTimer = setInterval(() => showSlide(slideAt + 1), 4000);
+        }
+
+        slideImgs.forEach((img, i) => {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.setAttribute('aria-label', `Show screenshot ${i + 1}`);
+            dot.addEventListener('click', () => { showSlide(i); restartSlides(); });
+            slideDots.appendChild(dot);
+        });
+
+        new IntersectionObserver(entries => {
+            slidesVisible = entries[0].isIntersecting;
+            restartSlides();
+        }, { threshold: 0.3 }).observe(document.getElementById('slides'));
+
+        showSlide(0);
 
         // Project list: a small picture follows the mouse on the ones that have one
         const peek = document.getElementById('peek');

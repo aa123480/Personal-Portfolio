@@ -4,8 +4,9 @@
 ## What's on it
 
 - **The mountains.** The top of the page is a 3D blue mountain range. Scrolling flies you down a valley toward the big peak while the night sky turns into a blue dawn. If your browser can't do 3D it shows a flat drawing of the mountains instead.
-- **Wayfound**, the project I'm proudest of. The screenshot stays put while you scroll through how it works.
-- **Other projects**: Conduit, Axion AI, ATLAS, Gearhead, Climate Control, Mastermind and Tic-Tac-Toe.
+- **About me**, a few numbers, and what I'm aiming for.
+- **Featured project**: Wayfound right now. To feature something else, edit the block marked `Featured project` in `index.html` (text, links and screenshots). Nothing else needs to change.
+- **All projects**: Wayfound, Conduit, Axion AI, ATLAS, Gearhead, Climate Control, Mastermind and Tic-Tac-Toe.
 - **Hackathons**: ONHacks 2026 and Terminal X26.
 - **Experience**, and how to reach me.
 
@@ -15,7 +16,7 @@ There's a QR button in the bottom corner of every page. Tap it (or press Q) and 
 
 ## Music
 
-"Mention Me" (Rema x Drake, unreleased) plays from SoundCloud through their embed player, so the song itself isn't stored in this repo. Browsers don't allow sound until you interact with a page, so it starts on your first tap, click or key press and loops 0:05 to 0:50. The sound button next to the QR button turns it off, and the site remembers that.
+Audio: ["Mention Me" (Rema x Drake)](https://soundcloud.com/lucky-peters-petzy/mention-me-tunezjam-com), uploaded by Peters on SoundCloud. It plays through SoundCloud's embed player, so the song itself isn't stored in this repo. Browsers don't allow sound until you interact with a page, so it starts on your first tap, click or key press and loops 0:05 to 0:50. The sound button next to the QR button turns it off, and the site remembers that.
 
 ## Built with
 
