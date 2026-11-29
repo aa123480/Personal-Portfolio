@@ -4,11 +4,12 @@
 ## What's on it
 
 - **The mountains.** The top of the page is a 3D blue mountain range. Scrolling flies you down a valley toward the big peak while the night sky turns into a blue dawn. If your browser can't do 3D it shows a flat drawing of the mountains instead.
-- **About me** and a few numbers.
-- **Featured project**: Wayfound right now. To feature something else, edit the block marked `Featured project` in `index.html` (text, links and screenshots). Nothing else needs to change.
-- **All projects**: Wayfound, Conduit, Axion AI, ATLAS, Gearhead, Climate Control, Mastermind and Tic-Tac-Toe.
+- **About me.** One sentence that lights up word by word as you scroll, with small screenshots of my projects inside it, then a few numbers that roll up.
+- **Featured project**: Wayfound right now. The screenshot grows from a card to the full screen as you scroll, then the details come in. To feature something else, edit the block marked `Featured project` in `index.html` (name, text, numbers, links and screenshots). Nothing else needs to change.
+- **All projects**: a numbered list. Hover one to see what it looks like.
 - **Hackathons**: ONHacks 2026 and Terminal X26.
-- **Experience**, and how to reach me.
+- **Experience**: a timeline where the year rolls over as you scroll past each entry, then the tools I use.
+- **Contact**, with my email, LinkedIn and GitHub.
 
 ## The QR button
 
@@ -16,7 +17,7 @@ There's a QR button in the bottom corner of every page. Tap it (or press Q) and 
 
 ## Music
 
-Audio: ["Mention Me" (Rema x Drake)](https://soundcloud.com/lucky-peters-petzy/mention-me-tunezjam-com), uploaded by Peters on SoundCloud. It plays through SoundCloud's embed player, so the song itself isn't stored in this repo. Browsers don't allow sound until you interact with a page, so it starts on your first tap, click or key press and loops 0:05 to 0:50. The sound button next to the QR button turns it off, and the site remembers that.
+Audio: ["Mention Me" (Rema x Drake)](https://soundcloud.com/lucky-peters-petzy/mention-me-tunezjam-com), uploaded by Peters on SoundCloud. It plays through SoundCloud's embed player, so the song itself isn't stored in this repo. It tries to start as soon as the page opens. Most browsers block sound until you've interacted with a page, so if that happens it starts on your first tap, click or key press. It plays from 0:05 to the end, then loops. The sound button next to the QR button turns it off, and the site remembers that.
 
 ## Built with
 
